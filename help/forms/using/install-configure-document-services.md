@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 1b62d0d980c9916d03ed6a14d7e42a4923967243
+source-git-commit: c86e7e4775aa1172534730228f065db573e40e10
 workflow-type: tm+mt
-source-wordcount: '10979'
+source-wordcount: '11577'
 ht-degree: 2%
 ---
 # 安装和配置文档服务 {#installing-and-configuring-document-services}
@@ -219,11 +219,13 @@ AEM Forms附加组件包是部署在AEM上的应用程序。 通常，您只需�
 >* Adobe Acrobat、Microsoft®Word、Excel和Powerpoint仅适用于Microsoft®Windows。 如果您使用的是基于UNIX的操作系统，请安装OpenOffice以将RTF文件和支持的® Office文件转换为PDF文档。
 >* 关闭在安装Adobe Acrobat和第三方软件后显示的所有对话框，这些对话框适用于配置为使用PDF Generator服务的所有用户。
 >* 至少启动一次所有已安装的软件。 关闭配置为使用PDF Generator服务的所有用户的所有对话框。
->* [检查Adobe Acrobat序列号到期日期](https://helpx.adobe.com/cn/enterprise/kb/volume-license-expiration-check.html)并设置更新许可证的日期，或[根据到期日期迁移序列号](https://www.adobe.com/cn/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number)。
+>* [检查Adobe Acrobat序列号到期日期](https://helpx.adobe.com/enterprise/kb/volume-license-expiration-check.html)并设置更新许可证的日期，或[根据到期日期迁移序列号](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number)。
 
 安装Acrobat后，打开Microsoft® Word。 在&#x200B;**Acrobat**&#x200B;选项卡上，单击&#x200B;**创建PDF**，并将计算机上可用的.doc或.docx文件转换为PDF文档。 如果转换成功，AEM Forms可以将Acrobat与PDF Generator服务结合使用。
 
 ### 安装Adobe Acrobat Pro DC
+
+本节中的过程描述了&#x200B;**Adobe Acrobat Pro DC**&#x200B;的功能限制许可(FRL)。 有关FRL的详细信息，请参阅[FRL脱机部署指南](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html)。
 
 #### 先决条件
 
@@ -285,6 +287,10 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 
 这些步骤将通过对Adobe Admin Console的&#x200B;*系统管理员*&#x200B;访问权限来执行。
 
+>[!NOTE]
+>
+>FRL包通常在年度（1年）订阅续订周期内运行。 当许可证到期需要续订时，请创建新的FRL包，从AEM Forms服务器中删除过期的许可证，然后部署和激活新包。 有关详细步骤，请参阅[Adobe Acrobat许可证在AEM Forms Server](#troubleshooting)上已过期或已停用。
+
 ###### 步骤1：登录到Adobe Admin Console
 
 1. 打开Web浏览器并导航到[Adobe Admin Console](https://adminconsole.adobe.com/)
@@ -294,7 +300,7 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 ###### 步骤2：创建FRL包
 
 1. 在Admin Console中，导航到“包”选项卡。 这是一个Adobe Admin Console包，而不是AEM包。
-1. 选择&#x200B;**功能受限许可证**&#x200B;卡并单击&#x200B;**开始**&#x200B;按钮。 请确保选择正确的许可证类型。
+1. Select **功能受限许可证**&#x200B;卡，然后单击&#x200B;**开始**&#x200B;按钮。 请确保选择正确的许可证类型。
 1. 在&#x200B;**创建包**&#x200B;屏幕上，配置包设置：
 
    | 设置 | 建议值 | 注释 |
@@ -340,7 +346,7 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 1. 打开Windows控制面板。
 2. 导航到&#x200B;**设置**&#x200B;并打开&#x200B;**应用**。
 3. 在已安装程序列表中找到&#x200B;**Adobe Acrobat**
-4. 选择&#x200B;**卸载**，然后按照提示删除应用程序。 如果出现提示，请重新启动服务器
+4. Select **卸载**&#x200B;并按照提示删除应用程序。 如果出现提示，请重新启动服务器
 5. 确保卸载该程序的所有Classic版本。 如果需要完全删除，请使用[Adobe Acrobat清洁器工具](https://helpx.adobe.com/acrobat/kb/remove-reader-dc-acrobat-dc.html)。
 
 ###### 步骤6：下载并安装Adobe Acrobat Pro
@@ -435,6 +441,10 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 
 这些步骤将通过对Adobe Admin Console的&#x200B;*系统管理员*&#x200B;访问权限来执行。
 
+>[!NOTE]
+>
+>FRL包通常在年度（1年）订阅续订周期内运行。 当许可证到期需要续订时，请创建新的FRL包，从AEM Forms服务器中删除过期的许可证，然后部署和激活新包。 有关详细步骤，请参阅[Adobe Acrobat许可证在AEM Forms Server](#troubleshooting)上已过期或已停用。
+
 ###### 步骤1：登录到Adobe Admin Console
 
 1. 打开Web浏览器并导航到[Adobe Admin Console](https://adminconsole.adobe.com/)
@@ -444,7 +454,7 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 ###### 步骤2：创建FRL包
 
 1. 在Admin Console中，导航到“包”选项卡。 这是一个Adobe Admin Console包，而不是AEM包。
-1. 选择&#x200B;**功能受限许可证**&#x200B;卡并单击&#x200B;**开始**&#x200B;按钮。 请确保选择正确的许可证类型。
+1. Select **功能受限许可证**&#x200B;卡，然后单击&#x200B;**开始**&#x200B;按钮。 请确保选择正确的许可证类型。
 1. 在&#x200B;**创建包**&#x200B;屏幕上，配置包设置：
 
    | 设置 | 建议值 | 注释 |
@@ -490,7 +500,7 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 1. 打开Windows控制面板。
 2. 导航到&#x200B;**设置**&#x200B;并打开&#x200B;**应用**。
 3. 在已安装程序列表中找到&#x200B;**Adobe Acrobat**
-4. 选择&#x200B;**卸载**，然后按照提示删除应用程序。 如果出现提示，请重新启动服务器
+4. Select **卸载**&#x200B;并按照提示删除应用程序。 如果出现提示，请重新启动服务器
 5. 确保卸载该程序的所有Classic版本。 如果需要完全删除，请使用[Adobe Acrobat清洁器工具](https://helpx.adobe.com/acrobat/kb/remove-reader-dc-acrobat-dc.html)。
 
 ###### 步骤6：下载并安装Adobe Acrobat Pro
@@ -591,6 +601,10 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 
 这些步骤将通过对Adobe Admin Console的&#x200B;*系统管理员*&#x200B;访问权限来执行。
 
+>[!NOTE]
+>
+>FRL包通常在年度（1年）订阅续订周期内运行。 当许可证到期需要续订时，请创建新的FRL包，从AEM Forms服务器中删除过期的许可证，然后部署和激活新包。 有关详细步骤，请参阅[Adobe Acrobat许可证在AEM Forms Server](#troubleshooting)上已过期或已停用。
+
 ###### 步骤1：登录到Adobe Admin Console
 
 1. 打开Web浏览器并导航到[Adobe Admin Console](https://adminconsole.adobe.com/)
@@ -600,7 +614,7 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 ###### 步骤2：创建FRL包
 
 1. 在Admin Console中，导航到“包”选项卡。 这是一个Adobe Admin Console包，而不是AEM包。
-1. 选择&#x200B;**功能受限许可证**&#x200B;卡并单击&#x200B;**开始**&#x200B;按钮。 请确保选择正确的许可证类型。
+1. Select **功能受限许可证**&#x200B;卡，然后单击&#x200B;**开始**&#x200B;按钮。 请确保选择正确的许可证类型。
 1. 在&#x200B;**创建包**&#x200B;屏幕上，配置包设置：
 
    | 设置 | 建议值 | 注释 |
@@ -646,7 +660,7 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 1. 打开Windows控制面板。
 2. 导航到&#x200B;**设置**&#x200B;并打开&#x200B;**应用**。
 3. 在已安装程序列表中找到&#x200B;**Adobe Acrobat**
-4. 选择&#x200B;**卸载**，然后按照提示删除应用程序。 如果出现提示，请重新启动服务器
+4. Select **卸载**&#x200B;并按照提示删除应用程序。 如果出现提示，请重新启动服务器
 5. 确保卸载该程序的所有Classic版本。 如果需要完全删除，请使用[Adobe Acrobat清洁器工具](https://helpx.adobe.com/acrobat/kb/remove-reader-dc-acrobat-dc.html)。
 
 ###### 步骤6：下载并安装Adobe Acrobat Pro
@@ -748,6 +762,10 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 
 这些步骤将通过对Adobe Admin Console的&#x200B;*系统管理员*&#x200B;访问权限来执行。
 
+>[!NOTE]
+>
+>FRL包通常在年度（1年）订阅续订周期内运行。 当许可证到期需要续订时，请创建新的FRL包，从AEM Forms服务器中删除过期的许可证，然后部署和激活新包。 有关详细步骤，请参阅[Adobe Acrobat许可证在AEM Forms Server](#troubleshooting)上已过期或已停用。
+
 ###### 步骤1：登录到Adobe Admin Console
 
 1. 打开Web浏览器并导航到[Adobe Admin Console](https://adminconsole.adobe.com/)
@@ -757,7 +775,7 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 ###### 步骤2：创建FRL包
 
 1. 在Admin Console中，导航到“包”选项卡。 这是一个Adobe Admin Console包，而不是AEM包。
-1. 选择&#x200B;**功能受限许可证**&#x200B;卡并单击&#x200B;**开始**&#x200B;按钮。 请确保选择正确的许可证类型。
+1. Select **功能受限许可证**&#x200B;卡，然后单击&#x200B;**开始**&#x200B;按钮。 请确保选择正确的许可证类型。
 1. 在&#x200B;**创建包**&#x200B;屏幕上，配置包设置：
 
    | 设置 | 建议值 | 注释 |
@@ -803,7 +821,7 @@ Adobe Acrobat Pro DC for Microsoft Office的安装过程会因您的许可证类
 1. 打开Windows控制面板。
 2. 导航到&#x200B;**设置**&#x200B;并打开&#x200B;**应用**。
 3. 在已安装程序列表中找到&#x200B;**Adobe Acrobat**
-4. 选择&#x200B;**卸载**，然后按照提示删除应用程序。 如果出现提示，请重新启动服务器
+4. Select **卸载**&#x200B;并按照提示删除应用程序。 如果出现提示，请重新启动服务器
 5. 确保卸载该程序的所有Classic版本。 如果需要完全删除，请使用[Adobe Acrobat清洁器工具](https://helpx.adobe.com/acrobat/kb/remove-reader-dc-acrobat-dc.html)。
 
 ###### 步骤6：下载并安装Adobe Acrobat Pro
@@ -1070,15 +1088,15 @@ PDF Generator服务提供了用于将HTML文件转换为PDF文档的WebKit、Web
 AEM Forms附加组件包是部署在AEM上的应用程序。 该资源包中包含AEM Forms Document Services及其他AEM Forms功能。 执行以下步骤来安装软件包：
 
 1. 打开 [Software Distribution](https://experience.adobe.com/downloads)。 您需要 Adobe ID 才能登录 Software Distribution。
-1. 选择标题菜单中的&#x200B;**[!UICONTROL Adobe Experience Manager]**。
+1. 标题菜单中提供Select **[!UICONTROL Adobe Experience Manager]**。
 1. 在&#x200B;**[!UICONTROL 筛选器]**&#x200B;部分中：
-   1. 从&#x200B;**[!UICONTROL 解决方案]**&#x200B;下拉列表中选择&#x200B;**[!UICONTROL Forms]**。
-   2. 选择包的版本和类型。 您还可以使用&#x200B;**[!UICONTROL 搜索下载]**&#x200B;选项来筛选结果。
-1. 选择适用于您的操作系统的包名称，选择&#x200B;**[!UICONTROL 接受EULA条款]**，然后选择&#x200B;**[!UICONTROL 下载]**。
+   1. 从&#x200B;**[!UICONTROL 解决方案]**&#x200B;下拉列表中选择Select **[!UICONTROL Forms]**。
+   2. Select包的版本和类型。 您还可以使用&#x200B;**[!UICONTROL 搜索下载]**&#x200B;选项来筛选结果。
+1. Select适用于您的操作系统的包名称，选择&#x200B;**[!UICONTROL 接受EULA条款]**，然后选择&#x200B;**[!UICONTROL 下载]**。
 1. 打开[包管理器](/help/sites-administering/package-manager.md)，然后单击&#x200B;**[!UICONTROL 上传包]**&#x200B;以上传包。
 1. 选择该包并点击&#x200B;**[!UICONTROL 安装]**。
 
-   您还可以通过[AEM Forms发行版](https://experienceleague.adobe.com/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases.html?lang=zh-Hans)文章中列出的直接链接下载包。
+   您还可以通过[AEM Forms发行版](https://experienceleague.adobe.com/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases.html)文章中列出的直接链接下载包。
 
 1. 安装包后，系统会提示您重新启动AEM实例。 **不立即停止服务器。** 在停止AEM Forms服务器之前，请等待ServiceEvent REGISTERED和ServiceEvent UNREGISTERED消息停止出现在`[AEM-Installation-Directory]/crx-quickstart/logs/error`.log文件中并且日志稳定。
 
@@ -1239,7 +1257,7 @@ DocAssurance服务可以对PDF文档应用使用权限。 要对PDF文档应用�
 1. 以管理员身份登录到AEM创作实例。 转到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 安全性]** > **[!UICONTROL 用户]**。
 1. 单击用户帐户的&#x200B;**[!UICONTROL 名称]**&#x200B;字段。 将打开&#x200B;**[!UICONTROL 编辑用户设置]**&#x200B;页。 在AEM创作实例上，证书驻留在KeyStore中。 如果您之前未创建KeyStore，请单击&#x200B;**[!UICONTROL 创建KeyStore]**&#x200B;并为KeyStore设置新密码。 如果服务器已包含KeyStore，请跳过此步骤。  如果您使用Adobe的Reader扩展证书，则Keystore文件密码始终与“私钥”密码相同。
 1. 在&#x200B;**[!UICONTROL 编辑用户设置]**&#x200B;页面上，选择&#x200B;**[!UICONTROL KeyStore]**&#x200B;选项卡。 展开&#x200B;**[!UICONTROL 从密钥库文件添加私钥]**&#x200B;选项并提供别名。 别名用于执行Reader扩展操作。
-1. 要上传证书文件，请单击&#x200B;**[!UICONTROL 选择密钥存储文件]**&#x200B;并上传&lt;filename>.pfx文件。
+1. 要上传证书文件，请单击&#x200B;**[!UICONTROL Select密钥存储文件]**，然后上传&lt;filename>.pfx文件。
 
    将与证书关联的&#x200B;**[!UICONTROL 密钥存储密码]**、**[!UICONTROL 私钥密码]**&#x200B;和&#x200B;**[!UICONTROL 私钥别名]**&#x200B;添加到相应的字段中。 单击&#x200B;**[!UICONTROL “提交”。]**
 
@@ -1494,30 +1512,78 @@ Assembler服务依赖于Reader扩展服务、签名服务、Forms服务和输出
 
 +++AEM Forms服务器上安装的Adobe Acrobat的许可证已过期
 
-* 如果您已有Adobe Acrobat的许可证并且已过期，请[下载最新版本的Adobe Application Manager](https://helpx.adobe.com/in/creative-suite/kb/aam-troubleshoot-download-install.html)，并迁移您的序列号。 在[迁移序列号](https://www.adobe.com/cn/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number)之前。
+* 如果您已有Adobe Acrobat的许可证并且已过期，请[下载最新版本的Adobe Application Manager](https://helpx.adobe.com/in/creative-suite/kb/aam-troubleshoot-download-install.html)，并迁移您的序列号。 在[迁移序列号](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number)之前。
 
-  * 使用以下命令生成prov.xml，并使用prov.xml文件重新存储现有安装，而不使用[迁移序列号](https://www.adobe.com/cn/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number)编号文章中提供的命令。
+  * 使用以下命令生成prov.xml，并使用prov.xml文件重新存储现有安装，而不使用[迁移序列号](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number)编号文章中提供的命令。
 
-        &grave;&grave;
+        ``
         
         adobe_prtk —tool=VolumeSerialize —generate —serial=&lt;serialnum> [—leid=&lt;LEID>] [—regsuppress=ss] [—eulasuppress] [—locales=xx_XX格式或ALL>格式的有限区域设置列表] [—provfile=&lt;到prov.xml的绝对路径>]
         
-        &grave;
+        `
     
   * 卷序列化包（使用prov.xml文件和新序列重新序列化现有安装）：以管理员身份从PRTK安装文件夹运行以下命令，以在客户端计算机上序列化和激活已部署的包：
 
-        &grave;&grave;
+        ``
         adobe_prtk —tool=VolumeSerialize —provfile=C:\prov.xml -stream
         
-        &grave;&grave;
+        ``
     
-* 对于大规模安装，请使用[Acrobat Customization Wizard](https://www.adobe.com/cn/devnet-docs/acrobatetk/tools/Wizard/index.html)删除Reader和Acrobat的早期版本。 自定义安装程序并将其部署到组织中的所有计算机。
+* 对于大规模安装，请使用[Acrobat Customization Wizard](https://www.adobe.com/devnet-docs/acrobatetk/tools/Wizard/index.html)删除Reader和Acrobat的早期版本。 自定义安装程序并将其部署到组织中的所有计算机。
 
 +++
 
 +++ AEM Forms Server处于脱机或安全环境，并且Internet无法激活Acrobat。
 
 * 您可以在首次启动Adobe产品后的7天内联机以完成在线激活和注册，也可以使用支持Internet的设备以及产品的序列号来完成此过程。 有关详细说明，请参阅[脱机激活](https://exception.licenses.adobe.com/aoes/aoes/v1/t1?locale=en)。
+
++++
+
++++ AEM Forms Server上的Adobe Acrobat许可证已过期或停用
+
+当AEM Forms Server上Adobe Acrobat的功能限制许可证(FRL)过期或停用时，PDF Generator无法使用Acrobat PDFMaker转换Microsoft® Office文档。 转换回退到OpenOffice，如果未配置OpenOffice，转换将失败，并出现以下错误：
+
+*来自主转换器的错误消息：
+ALC-PDG-010-012-PDFMaker在打印文档时报告错误。*
+
+*来自回退转换器的错误消息：
+ALC-PDG-011-030 — 提交的OpenOffice文档无法转换为PDF。 此系统上未安装OpenOffice，或者环境变量OpenOffice_PATH未设置为正确的路径。*
+
+要解决此问题，请检查许可证状态并重新激活许可证：
+
+1. 以管理员身份登录到AEM Forms服务器，并以管理员身份打开命令提示符。
+1. 导航到解压缩FRL包的目录。 例如，`C:\AcrobatFRL`。
+1. 运行以下命令检查许可证状态：
+
+   ```cmd
+   adobe-licensing-toolkit.exe -l
+   ```
+
+1. 如果许可证已过期，请更换FRL包。 FRL包通常在年度（1年）订阅续订周期内运行。
+   1. 在[Adobe Admin Console](https://adminconsole.adobe.com/)中，创建并下载新的FRL包。 有关详细信息，请参阅[安装Adobe Acrobat Pro DC](#install-adobe-acrobat-pro-dc)中的步骤2到步骤7。
+   1. 运行以下命令删除过期的许可证：
+
+      ```cmd
+      adobe-licensing-toolkit.exe --precondition --uninstall --all
+      ```
+
+      >[!NOTE]
+      >
+      >若要改为清除服务器中的所有许可证数据，请运行`adobe-licensing-toolkit.exe --deactivate --all`。
+
+   1. 将新的FRL包提取到服务器上的某个目录，然后导航到该目录。
+
+1. 运行以下命令以激活许可证。 将`ngl-preconditioning-data.json`替换为FRL包中JSON文件的区分大小写的精确名称。
+
+   ```cmd
+   adobe-licensing-toolkit.exe -p -i -f ngl-preconditioning-data.json
+   ```
+
+1. 打开Adobe Acrobat并安装任何可用的更新。
+1. 重新启动AEM Forms服务器以停止任何正在运行的Acrobat PDFMaker进程。
+1. 将® Office文档转换为PDF，以验证PDF Generator是否使用Acrobat进行转换。
+
+有关FRL包和Adobe Licensing Toolkit的详细信息，请参阅[FRL离线部署指南](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html)。
 
 +++
 
@@ -1546,7 +1612,7 @@ ALC-PDG-015-003 — 系统无法打开输入文件。 再次提交文件或联�
 
 +++ 无法将XPS文件转换为PDF
 
-要解决此问题，请在Windows[&#128279;](https://helpx.adobe.com/in/acrobat/kb/unable-convert-xps-to-pdfs.html)上创建特定于功能的注册表项。
+要解决此问题，请在Windows](https://helpx.adobe.com/in/acrobat/kb/unable-convert-xps-to-pdfs.html)上[创建特定于功能的注册表项。
 
 +++
 
