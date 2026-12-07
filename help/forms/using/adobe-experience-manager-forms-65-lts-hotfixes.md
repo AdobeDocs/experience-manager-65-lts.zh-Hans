@@ -21,10 +21,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 436319b5001c99eb6f12b8f575c0045877bd7eb3
+source-git-commit: 4567a05a92313308b8277329e8dd89e99bc96ff0
 workflow-type: tm+mt
-source-wordcount: '1137'
-ht-degree: 13%
+source-wordcount: '1520'
+ht-degree: 10%
 ---
 # Adobe Experience Manager Forms 6.5 LTS修补程序{#aem-form-hotfix}
 
@@ -34,6 +34,8 @@ ht-degree: 13%
 本文适用于AEM Forms 6.5 LTS。 对于AEM 6.5（非LTS）部署，请参阅[Adobe Experience Manager Forms修补程序](https://experienceleague.adobe.com/zh-hans/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)。
 
 >[!NOTE]
+>
+> 以下累积修补程序指导适用于AEM Forms 6.5 LTS Service Pack 2 JEE修补程序。
 >
 > 这些热修复补丁是累积性的，其中包含所有先前的修复。 当您将最新的热修复补丁应用于某个版本时，它不仅会解决最新的问题，还会同时集成此前所有的错误修复和功能改进。
 
@@ -45,6 +47,30 @@ ht-degree: 13%
     <td><strong>日期</strong></td>
     <td><strong>热修复补丁下载链接（AEM 软件分发链接）</strong></td>
     <td><strong>修复的问题</strong></td>
+  </tr>
+  <tr>
+    <td>
+      <strong>2026年11月26日</strong><br>
+      <em>适用于：</em> AEM Forms 6.5 LTS Service Pack 3 JEE部署<br>
+    </td>
+    <td>
+      <p><strong>JEE 上的 AEM Forms</strong></p>
+      <ul>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-WEBSPHERE.TAR.GZ">适用于Linux上的AEM Forms 6.5 LTS SP3的修补程序，适用于WebSphere JEE服务器</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-WEBSPHERE.ZIP">适用于Windows上的AEM Forms 6.5 LTS SP3的修补程序，适用于WebSphere JEE服务器</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-JBOSS.TAR.GZ">适用于Linux上的AEM Forms 6.5 LTS SP3的修补程序，适用于JBoss JEE服务器</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-JBOSS.ZIP">适用于Windows上的AEM Forms 6.5 LTS SP3的修补程序，适用于JBoss JEE服务器</a></li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li><strong>FORMS-30060：</strong>此修补程序在将PostScript (.ps)、.eps和.prn文件转换为PDF时解决了因本机转换过程中崩溃而导致PDF Generator失败的问题。</li>
+        <li><strong>FORMS-25674：</strong>此修补程序解决了在代理UI中打开交互式通信时显示空白页而非书信内容的问题。</li>
+        <li><strong>FORMS-25563：</strong>此修补程序解决了以下问题：交互式通信草稿字母在加载时卡住，或者在保存或打开打印预览后显示缺少的空格和不想要的“x”字符。</li>
+      </ul>
+      <p>此修补程序修复了多个安全漏洞。 有关修复的详细信息，请参阅Adobe安全公告。</p>
+      <p>当可用时，将添加指向适用的Adobe安全公告的链接。</p>
+    </td>
   </tr>
   <tr>
     <td>
@@ -73,7 +99,7 @@ ht-degree: 13%
     <ol>
     <li>在<code>http://&lt;host&gt;:&lt;port&gt;/lc/system/console/bundles</code>处打开OSGi控制台。</li>
     <li>单击<strong>安装/更新</strong>。</li>
-    <li>选中<strong>启动包</strong>和<strong>刷新包</strong>复选框。</li>
+    <li>Select<strong>启动包</strong>和<strong>刷新包</strong>复选框。</li>
     <li>单击<strong>选择文件</strong>，然后上载下载的捆绑包。</li>
     <li>等待日志设置完毕，并且包显示为<strong>活动</strong>。</li>
     </ol>
@@ -122,6 +148,8 @@ ht-degree: 13%
 </table>
 
 ## 下载并安装 OSGi 热修复补丁 {#download-install-hotfix}
+
+此过程适用于OSGi修补程序。 安装过程不适用于上面列出的SP3 JEE修补程序。
 
 请执行以下步骤以下载并安装该热修复补丁：
 
