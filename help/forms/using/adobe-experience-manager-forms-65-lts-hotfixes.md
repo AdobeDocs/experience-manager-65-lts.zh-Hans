@@ -21,9 +21,9 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 4567a05a92313308b8277329e8dd89e99bc96ff0
+source-git-commit: 6a7f5a315c4fd9951376b7b777b22a7e18d892f5
 workflow-type: tm+mt
-source-wordcount: '1520'
+source-wordcount: '1503'
 ht-degree: 10%
 ---
 # Adobe Experience Manager Forms 6.5 LTS修补程序{#aem-form-hotfix}
@@ -34,8 +34,6 @@ ht-degree: 10%
 本文适用于AEM Forms 6.5 LTS。 对于AEM 6.5（非LTS）部署，请参阅[Adobe Experience Manager Forms修补程序](https://experienceleague.adobe.com/zh-hans/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)。
 
 >[!NOTE]
->
-> 以下累积修补程序指导适用于AEM Forms 6.5 LTS Service Pack 2 JEE修补程序。
 >
 > 这些热修复补丁是累积性的，其中包含所有先前的修复。 当您将最新的热修复补丁应用于某个版本时，它不仅会解决最新的问题，还会同时集成此前所有的错误修复和功能改进。
 
