@@ -21,10 +21,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 15c96637807ac180453fa042168f375f4077a143
 workflow-type: tm+mt
 source-wordcount: '392'
-ht-degree: 78%
+ht-degree: 69%
 ---
 # AEM 6.5 LTS 技术常见问题解答 {#technical-faq}
 
@@ -42,7 +42,7 @@ ht-degree: 78%
 
 ### AEM Groovy Console 支持
 
-由于缺少 guava 依赖项，AEM 6.5 中使用的 AEM Groovy Console 版本可能无法在 AEM 6.5 LTS 中运行。 新的受支持的 AEM Groovy Console 版本为 [19.0.8](https://github.com/orbinson/aem-groovy-console/releases/download/19.0.8/aem-groovy-console-all-19.0.8.zip)。
+由于缺少Guava依赖项，AEM 6.5中使用的AEM Groovy Console版本在AEM 6.5 LTS中不起作用。 新的受支持的 AEM Groovy Console 版本为 [19.0.8](https://github.com/orbinson/aem-groovy-console/releases/download/19.0.8/aem-groovy-console-all-19.0.8.zip)。
 
 #### AEM Groovy Console 所需的其他配置
 
@@ -56,7 +56,7 @@ ht-degree: 78%
 
 是的，AEM 6.5 LTS 支持用户同步。 AEM 6.5 和 6.5 LTS 两者的用户同步功能没有变化。
 
-### Maven Central 上的 Uber JAR 好像损坏了——这是什么问题？
+### Maven Central上的Uber JAR似乎已损坏 — 出现什么问题？
 
 请验证您使用的 Uber JAR 有 `apis` 分类器。 请注意，AEM 6.5 LTS 中 Uber JAR 的包结构发生了变化。 有关详细信息，请参阅[更新 AEM Uber Jar 版本](/help/sites-deploying/upgrading-code-and-customizations.md#update-the-aem-uber-jar-version)。
 
@@ -64,7 +64,7 @@ ht-degree: 78%
 
 不会。 AEM 6.5 LTS不支持迁移到`jakarta.*`包命名空间的Sling工件。 在您的代码和依赖项中使用`javax.*`等效项 — 例如，在Sling模型中使用`javax.annotation.PostConstruct`而非`jakarta.annotation.PostConstruct`。 AEM 6.5 LTS中的Sling模型实现仅识别`javax.*`注释，因此在初始化期间静默忽略`jakarta.*`注释。
 
-有关详细信息，请参阅知识库文章[在AEM 6.5 LTS](https://experienceleague.adobe.com/zh-hans/docs/experience-cloud-kcs/kbarticles/ka-30339)上带有`jakarta.annotation.PostConstruct`的Sling模型失败。
+有关详细信息，请参阅知识库文章[在AEM 6.5 LTS](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-30339)上带有`jakarta.annotation.PostConstruct`的Sling模型失败。
 
 ## 获取额外帮助
 
