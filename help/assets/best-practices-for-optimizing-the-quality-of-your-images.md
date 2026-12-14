@@ -139,4 +139,4 @@ jpegSize是一个非常有用的参数。 使用它可保证图像不超过特�
 
 * 直接使用URL实时测试不同的参数。
 * 作为最佳实践，请记住，您可以将Dynamic Media图像服务命令分组到图像预设中。 图像预设是一组具有自定义预设名称（如`$thumb_low$`和`&product_high$`）的URL命令宏。 URL路径中的自定义预设名称将调用这些预设。 此功能可帮助您管理网站上图像不同使用模式的命令和质量设置，并缩短URL的总长度。
-* Experience Manager还提供了更高级的方法来调整图像质量，例如在摄取时应用锐化。 对于有选项可调整和优化渲染结果的高级用例，[Adobe Professional Services](https://business.adobe.com/customers/consulting-services/main.html)可以帮助您使用自定义的insight和最佳实践。
+* Experience Manager还提供了更高级的方法来调整图像质量，例如在摄取时应用锐化。 对于有选项可调整和优化渲染结果的高级用例，[Adobe Professional Services](https://business.adobe.com/cn/customers/consulting-services/main.html)可以帮助您使用自定义的insight和最佳实践。
