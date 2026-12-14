@@ -26,35 +26,35 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 5d7cffcc64b1f1d3ada2b96354c575e20b92766c
 workflow-type: tm+mt
-source-wordcount: '1187'
+source-wordcount: '1175'
 ht-degree: 0%
 ---
 # 360/VR视频 {#vr-video}
 
-360度视频同时记录每个方向的视图。 它们使用全方位相机或一系列相机来拍摄。 在平面显示器上播放期间，用户可控制视角；移动设备上的播放通常使用内置的陀螺仪控制。
+360度视频同时记录每个方向的视图。 它们使用全方位相机或一系列相机来拍摄。 在平面显示器上播放期间，用户可控制视角；在移动设备上播放通常使用内置的陀螺仪控制。
 
 Dynamic Media - Scene7模式包括对交付360个视频资产的本机支持。 默认情况下，查看或播放无需其他配置。 您可以使用标准视频扩展名(如.mp4、.mkv和.mov)来交付360视频。 最常见的编解码器是H.264。
 
 本节介绍如何使用360/VR视频查看器渲染等矩形视频，以获得房间、属性、位置、景观、医疗程序等的沉浸式观看体验。
 
-当前不支持空间音频；如果音频混入立体声，则平衡(L/R)不会随着客户改变相机视角而改变。
+当前不支持空间音频；如果音频混入立体声，则平衡(L/R)不会随着用户改变相机视角而改变。
 
 另请参阅[管理查看器预设](/help/assets/managing-viewer-presets.md)。
 
-## 360视频的实际效果 {#video-in-action}
+## 360视频概述 {#video-in-action}
 
-选择[空间站360](https://s7d1.scene7.com/s7viewers/html5/Video360Viewer.html?asset=Viewers/space_station_360-AVS)打开浏览器窗口并观看360度视频。 在视频播放过程中，将鼠标指针拖动到新位置以更改视角。
+Select [空间站360](https://s7d1.scene7.com/s7viewers/html5/Video360Viewer.html?asset=Viewers/space_station_360-AVS)打开浏览器窗口并观看360度视频。 要在视频播放过程中更改视角，请将鼠标指针拖动到新位置。
 
 ![360 — 视频样本，国际空间站漂浮在外太空及其后面的地球和太阳上。](assets/6_5_360videoiss_simplified.png)
 来自空间站360*的*&#x200B;视频帧
 
 ## 360/VR视频和Adobe Premiere Pro {#vr-video-and-adobe-premiere-pro}
 
-您可以使用Adobe Premier Pro查看和编辑360/VR素材。 例如，您可以在场景中正确放置徽标和文本，并应用专门为等矩形介质设计的效果和过渡。
+您可以使用Adobe Premiere Pro查看和编辑360/VR素材。 例如，可以添加徽标、文本、效果或过渡。
 
-查看[编辑360/VR视频](https://helpx.adobe.com/cn/premiere-pro/how-to/edit-360-vr-video.html)。
+查看[编辑360/VR视频](https://helpx.adobe.com/cn/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)。
 
 ## 上传资产以用于360视频查看器 {#uploading-assets-for-use-with-the-video-viewer}
 
@@ -65,17 +65,17 @@ Dynamic Media - Scene7模式包括对交付360个视频资产的本机支持。 
 
 **上传资源以用于360视频查看器：**
 
-1. 创建专用于360视频资产的文件夹。
+1. 创建一个专用于您的360视频资产的文件夹。
 1. [将自适应视频配置文件应用到文件夹](/help/assets/video-profiles.md#applying-a-video-profile-to-folders)。
 
-   与标准的非360视频内容相比，渲染360视频内容对源视频分辨率和编码呈现版本分辨率提出了更高的要求。
+   渲染360视频内容需要比标准非360视频内容更高的源视频和编码的呈现版本分辨率。
 
-   您可以使用随Dynamic Media提供的现成自适应视频配置文件。 但是，对于使用非360视频查看器渲染的相同设置进行编码的非360视频，它导致360视频质量明显降低。 因此，如果需要高品质360视频，请执行以下操作：
+   您可以使用随Dynamic Media提供的标准自适应视频配置文件。 但是，它导致360视频质量比使用相同设置进行编码并使用非360视频查看器呈现的非360视频质量低。 因此，如果需要高品质360视频，请执行以下操作：
 
-   * 理想情况下，原始的360视频内容最好具有以下分辨率之一：
+   * 理想情况下，您的原始的360视频内容应该具有以下分辨率之一：
 
-     * 1080p - 1920 x 1080，称为全高清或全高清分辨率，或
-     * 2160p - 3840 x 2160，称为4k、UHD或超高清分辨率。 这种大屏幕分辨率通常出现在高端电视机和计算机显示器上。 2160p分辨率通常称为“4k”，因为宽度接近4000像素。 换句话说，它提供的像素是1080p的四倍。
+     * 1080p - 1920 x 1080，称为全高清或全高清分辨率或
+     * 2160p - 3840 x 2160，称为4k、UHD或超高清分辨率。 这种大屏幕分辨率通常出现在高端电视机和计算机显示器上。 2160p分辨率称为“4k”，因为宽度约为4000像素。 具体来说，它提供1080p像素的四倍。
 
    * [创建具有更高演绎版的自定义自适应视频配置文件](/help/assets/video-profiles.md#creating-a-video-encoding-profile-for-adaptive-streaming)。 例如，创建包含以下三个设置的自适应视频配置文件：
 
@@ -85,7 +85,7 @@ Dynamic Media - Scene7模式包括对交付360个视频资产的本机支持。 
 
    * 在专门用于360个视频资产的文件夹中处理360个视频内容。
 
-   这种方法对网络和CPU的最终用户提出了更高的要求。
+   这种做法对最终用户的网络和CPU提出了更高的要求。
 
 1. [将视频上传到文件夹](/help/assets/managing-video-assets.md#upload-and-preview-video-assets)。
 
@@ -108,23 +108,23 @@ Dynamic Media - Scene7模式包括对交付360个视频资产的本机支持。 
 
 ## 预览360视频 {#previewing-video}
 
-您可以使用预览功能来查看客户对360视频的看法，并确保其行为符合预期。
+您可以使用“预览”来查看向客户展示的360视频的外观。 这可以确保它按预期运行。
 
 另请参阅[编辑查看器预设](/help/assets/managing-viewer-presets.md#editing-viewer-presets)。
 
 如果对360视频满意，则可发布该视频。
 
 请参阅[在网页上嵌入视频查看器或图像查看器](/help/assets/embed-code.md)。
-查看[将URL链接到您的Web应用程序](/help/assets/linking-urls-to-yourwebapplication.md)。 如果您的交互式内容包含具有相对URL的链接，尤其是指向Experience Manager Sites页面的链接，则基于URL的链接方法不可用。
+查看[将URL链接到您的Web应用程序](/help/assets/linking-urls-to-yourwebapplication.md)。 如果您的交互式内容具有带相对URL的链接（例如指向Experience Manager Sites页面的链接），则基于URL的链接方法不可用。
 请参阅[将Dynamic Media Assets添加到页面](/help/assets/adding-dynamic-media-assets-to-pages.md)。
 
 **预览360视频：**
 
-1. 在&#x200B;**[!UICONTROL Assets]**&#x200B;中，导航到您创建的现有360视频。 选择360视频资源，以便您可以在预览模式下将其打开。
+1. 在&#x200B;**[!UICONTROL Assets]**&#x200B;中，导航到您创建的现有360视频。 Select 360视频资源，以便您可以在预览模式下将其打开。
 
    ![6_5_360video-selecttopreview-1](assets/6_5_360video-selecttopreview-1.png)
 
-   选择360视频资源，以便预览视频。
+   Select360视频资源，以便预览视频。
 
 1. 在预览页面左上角附近，选择下拉列表，然后选择&#x200B;**[!UICONTROL 查看器]**。
 
@@ -133,13 +133,13 @@ Dynamic Media - Scene7模式包括对交付360个视频资产的本机支持。 
    从“查看器”列表中，选择&#x200B;**[!UICONTROL Video360_social]**，然后执行以下操作之一：
 
    * 如果要更改静态场景的视角，请将鼠标指针拖动到视频上。
-   * 如果要开始播放，请选择视频的&#x200B;**[!UICONTROL 播放]**&#x200B;按钮。 在播放视频时，拖动鼠标指针越过视频可改变视角。
+   * 如果要开始播放，请Select视频的&#x200B;**[!UICONTROL 播放]**&#x200B;按钮。 要在播放视频时改变视角，请将鼠标指针拖动到视频上。
 
    ![在外层空间浮动的国际空间站屏幕截图，背景为地球和太阳&#x200B;](assets/6_5_360video-preview-video360-social.png)*360度视频截图。*
 
    * 从查看器列表中，选择&#x200B;**[!UICONTROL Video360VR]**。
 
-     虚拟现实(VR)视频是使用虚拟现实头戴式耳机访问的沉浸式视频内容。 与普通视频一样，当视频使用360度摄像机进行录制或捕获时，您首先会创建VR视频。
+     虚拟现实(VR)视频是用户使用虚拟现实头戴式耳机访问的沉浸式视频内容。 与普通视频一样，当视频使用360度摄像机进行录制或捕获时，您首先会创建VR视频。
 
    ![在外层空间浮动的国际空间站特写屏幕截图，背景中部分可见地球和太阳](assets/6_5_360video-preview-video360vr.png)
    *一个360 VR视频截图。*
@@ -150,7 +150,7 @@ Dynamic Media - Scene7模式包括对交付360个视频资产的本机支持。 
 
 发布360视频以便使用。 发布360视频将激活URL和嵌入代码。 它还将360视频发布到Dynamic Media云，该云与CDN集成以实现可扩展的高性能交付。
 
-有关如何发布360视频的详细信息，请参阅[发布Dynamic Media资源](/help/assets/publishing-dynamicmedia-assets.md)。
+有关如何发布360视频的详细信息，请参阅[发布Dynamic Media Assets](/help/assets/publishing-dynamicmedia-assets.md)。
 另请参阅[在网页上嵌入视频查看器或图像查看器](/help/assets/embed-code.md)。
-另请参阅[将URL链接到您的Web应用程序](/help/assets/linking-urls-to-yourwebapplication.md)。 如果您的交互式内容包含具有相对URL的链接，尤其是指向Experience Manager Sites页面的链接，则基于URL的链接方法不可用。
-另请参阅[将Dynamic Media资源添加到页面](/help/assets/adding-dynamic-media-assets-to-pages.md)。
+另请参阅[将URL链接到您的Web应用程序](/help/assets/linking-urls-to-yourwebapplication.md)。 如果您的交互式内容具有带相对URL的链接（例如指向Experience Manager Sites页面的链接），则基于URL的链接方法不可用。
+另请参阅[将Dynamic Media Assets添加到页面](/help/assets/adding-dynamic-media-assets-to-pages.md)。

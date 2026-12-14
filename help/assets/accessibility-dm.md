@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8f38dabfdc3c644afe8d445d9179addb557d3595
 workflow-type: tm+mt
-source-wordcount: '666'
+source-wordcount: '663'
 ht-degree: 0%
 ---
 # [!DNL Dynamic Media]中的辅助功能 {#working-with-three-d-assets-dm}
@@ -64,7 +64,7 @@ ht-degree: 0%
 
 ## [!DNL Dynamic Media]查看器中的键盘辅助功能支持 {#keyboard-accessibility-for-dm-viewers}
 
-所有开箱即用的[!DNL Dynamic Media]查看器组件都支持客户的键盘辅助功能。
+所有标准[!DNL Dynamic Media]查看器组件都支持客户的键盘辅助功能。
 
 请参阅Dynamic Media查看器参考指南中的[键盘辅助功能和导航](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/library/c-keyboard-accessibility.html?lang=zh-Hans)。
 
