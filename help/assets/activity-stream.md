@@ -19,10 +19,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 9726b407559b16ed5babb52a385423a8037e773e
 workflow-type: tm+mt
-source-wordcount: '226'
-ht-degree: 26%
+source-wordcount: '227'
+ht-degree: 17%
 ---
 # 时间线中的活动流 {#activity-stream-in-timeline}
 
@@ -39,7 +39,7 @@ ht-degree: 26%
 * 拒绝
 * 移动
 
-时间轴中显示的活动日志是从 CRX 中的 `/var/audit/com.day.cq.dam/content/dam` 位置获取的，日志文件就存储在该位置。 此外，当上传新资源或通过[Adobe Asset Link](https://helpx.adobe.com/enterprise/admin-guide.html/enterprise/using/manage-assets-using-adobe-asset-link.ug.html)或[Experience Manager桌面应用程序](https://experienceleague.adobe.com/docs/experience-manager-desktop-app/using/release-notes.html?lang=zh-Hans)修改现有资源并签入[!DNL Experience Manager]时，将记录时间轴活动。
+将从存储日志文件的Adobe CRX中的位置`/var/audit/com.day.cq.dam/content/dam`获取要在时间轴中显示的活动日志。 此外，当上传新资源或通过[Adobe Asset Link](https://helpx.adobe.com/enterprise/admin-guide.html/enterprise/using/manage-assets-using-adobe-asset-link.ug.html)或[Experience Manager桌面应用程序](https://experienceleague.adobe.com/docs/experience-manager-desktop-app/using/release-notes.html)修改现有资源并签入[!DNL Experience Manager]时，将记录时间轴活动。
 
 >[!NOTE]
 >
