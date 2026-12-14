@@ -21,31 +21,31 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 82ce00b2fc8e8cb0acef68aa1485e91e2936f018
 workflow-type: tm+mt
-source-wordcount: '546'
-ht-degree: 91%
+source-wordcount: '547'
+ht-degree: 60%
 ---
 # AEM 6.5 LTS 常见问题解答（FAQ） {#faq}
 
 本页旨在解答有关 AEM 6.5 LTS 的一些常见问题。
 
-## Adobe 为何发布了 AEM 的 6.5 LTS？
+## AEM 6.5 LTS版本的用途是什么？
 
-Adobe 始终致力于确保所提供的应用程序的安全性和稳定性。 AEM 6.5 长期支持为 AEM 6.5 未来的更新奠定了基础。 值得注意的是，AEM 6.5 LTS 包含了对 Oracle Java 17 和 Java 21 的支持，将成为获得各种 AEM 新功能和创新的 AEM 分支。
+Adobe致力于维护其提供的应用程序的安全性和稳定性。 AEM 6.5长期支持(LTS)为AEM 6.5的未来更新奠定了基础。 特别要注意的是， AEM 6.5 LTS包括对Oracle Java 17和Java 21的支持，并且是AEM分支，接收新的AEM功能和创新。
 
-## 我是内部部署客户，如果我不升级到 AEM 6.5 LTS 会怎样？
+## 我是内部部署客户，如果不升级到AEM 6.5 LTS，会发生什么？
 
-AEM 6.5 LTS 包含重要的安全性和稳定性更新，包括对 Oracle Java 17 和 Java 21 的支持。 建议组织计划升级到6.5 LTS。 Adobe将继续支持AEM 6.5，直到2027年2月28日。 查看[路线图](https://experienceleague.adobe.com/zh-hans/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)以了解更多详细信息。
+AEM 6.5 LTS包括重要的安全和稳定性更新，包括对Oracle Java 17和Java 21的支持。 建议组织计划升级到6.5 LTS。 Adobe将继续支持AEM 6.5，直到2027年2月28日。 有关详细信息，请参阅[路线图](https://experienceleague.adobe.com/en/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)。
 
-## 如果升级到 AEM 6.5 LTS，我现有的自定义功能和集成会受到影响吗？
+## 如果升级到AEM 6.5 LTS，我现有的自定义和集成是否会受到影响？
 
 虽然 AEM 6.5 LTS 努力保持向后兼容性，但一些旧版功能和工件已被移除。
 请务必查看[发行说明](/help/release-notes/release-notes.md#deprecated-and-removed-features)，并使用 [AEM 分析工具](/help/sites-deploying/aem-analyzer.md)评估您的自定义功能和集成受到的影响。
 
-## 我应如何确保顺利过渡到 AEM 6.5 LTS？
+## 如何确保成功过渡到AEM 6.5 LTS？
 
-为确保顺利过渡，建议您：
+为确保成功过渡，建议执行以下操作：
 
 * 查看[发行说明](/help/release-notes/release-notes.md)，并进行完整的记录。
 * 使用 [AEM 分析工具](/help/sites-deploying/aem-analyzer.md)评估升级的复杂性。
@@ -64,6 +64,6 @@ AEM 6.5 LTS 服务包是累积更新，包含自 AEM 6.5 LTS 首次发布以来�
 
 不用，您不需要进行任何代码更改即可从 AEM 6.5 LTS 升级到 AEM 6.5 LTS 服务包。 不过，我们始终建议在将服务包应用到生产实例之前先查看[发行说明](/help/release-notes/release-notes.md)，并在暂存环境中测试您的自定义和集成。
 
-## 我想重新开始使用新的 AEM 6.5 LTS 设置，可以直接从 AEM 6.5 LTS 服务包开始吗？
+## 我要创建一个新的AEM 6.5 LTS设置，能否直接使用AEM 6.5 LTS Service Pack启动？
 
-可以，您可以直接设置新的 AEM 6.5 LTS 服务包，而无需设置 AEM 6.5 LTS GA 版本。 建议查看[发行说明](/help/release-notes/release-notes.md)和[自定义独立安装](/help/sites-deploying/custom-standalone-install.md)部分以了解更多详细信息。
+能，您无需设置AEM 6.5 LTS GA内部版本，即可直接设置新的AEM 6.5 LTS Service Pack。 建议查看[发行说明](/help/release-notes/release-notes.md)和[自定义独立安装](/help/sites-deploying/custom-standalone-install.md)部分以了解更多详细信息。
