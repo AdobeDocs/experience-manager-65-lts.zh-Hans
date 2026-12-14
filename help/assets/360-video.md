@@ -54,7 +54,7 @@ Select [空间站360](https://s7d1.scene7.com/s7viewers/html5/Video360Viewer.htm
 
 您可以使用Adobe Premiere Pro查看和编辑360/VR素材。 例如，可以添加徽标、文本、效果或过渡。
 
-查看[编辑360/VR视频](https://helpx.adobe.com/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)。
+查看[编辑360/VR视频](https://helpx.adobe.com/cn/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)。
 
 ## 上传资产以用于360视频查看器 {#uploading-assets-for-use-with-the-video-viewer}
 
