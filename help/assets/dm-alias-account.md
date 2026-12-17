@@ -25,9 +25,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: c6991d84a512b29a4c13d0e29120b6d2d2d757e9
 workflow-type: tm+mt
-source-wordcount: '684'
+source-wordcount: '660'
 ht-degree: 2%
 ---
 <!--
@@ -36,17 +36,17 @@ hide: true
 
 # 关于配置Dynamic Media公司别名帐户 {#about-dm-alias-acct}
 
-Dynamic Media URL和查看器嵌入代码包含您的公司帐户名称。 此帐户名称是在预配Dynamic Media时创建的。 在某些情况下，您的企业可能会经历收购、品牌再造，或者您只想使用更令人难忘的名字。 在这种情况下，在开箱即用的所有URL和查看器嵌入代码中手动更新公司帐户名称并不容易。 此外，您还可能会影响现有的Dynamic Media存储库或影响实时内容。 要解决此问题，您可以配置Dynamic Media公司别名帐户。
+Dynamic Media URL和查看器嵌入代码包含您的公司帐户名称。 此帐户名称是在预配Dynamic Media时创建的。 您的企业经历了收购、品牌再造，或者您想使用更令人难忘的名字。 在这种情况下，很难在默认情况下由系统提供的所有URL和查看器嵌入代码中手动更新公司帐户名称。 此外，您还可能会影响现有的Dynamic Media存储库或影响实时内容。 要解决此问题，您可以配置Dynamic Media公司别名帐户。
 
-Dynamic Media公司别名帐户可确保用户界面中所有开箱即用的Dynamic Media URL和查看器嵌入代码反映对您的业务上下文所做的任何更新，例如品牌再造。 别名帐户也会对您的SEO（搜索引擎优化）产生积极影响，因为Dynamic Media URL和查看器嵌入代码会反映新的公司帐户名称。
+Dynamic Media公司别名帐户可确保用户界面中的所有默认Dynamic Media URL和查看器嵌入代码反映对您的业务上下文所做的任何更新，例如品牌再造。 别名帐户还可改进您的SEO（搜索引擎优化），因为Dynamic Media URL和查看器嵌入代码可反映新的公司帐户名称。
 
 配置Dynamic Media公司别名帐户时，请注意以下事项：
 
-* 必须手动更新&#x200B;*live*&#x200B;数字属性上的任何现有Dynamic Media URL或查看器嵌入代码，以反映新的别名。 但是，任何包含您原始Dynamic Media公司名称的URL或查看器嵌入代码将继续适用于现有资产或新资产。
-* Dynamic Media公司别名帐户功能仅限于Experience Manager Assets创作模式和交付。 公司别名不适用于Experience Manager Sites。 没有为此更改更新WCM （Web内容管理）组件。 这些组件将继续与用于获取Dynamic Media资产的原始Dynamic Media公司名称一起使用。
+* 必须手动更新&#x200B;*live*&#x200B;数字属性上的任何现有Dynamic Media URL或查看器嵌入代码，以反映新的别名。 但是，任何具有原始Dynamic Media公司名称的URL或查看器嵌入代码仍可用于现有资产或新资产。
+* Dynamic Media公司别名帐户功能仅限于Experience Manager Assets创作模式和交付。 公司别名不适用于Experience Manager Sites。 没有为此更改更新WCM （Web内容管理）组件。 这些组件将继续与用于获取Dynamic Media Assets的原始Dynamic Media公司名称一起使用。
 * 您只能在&#x200B;**[!UICONTROL 编辑Dynamic Media配置]**&#x200B;页面上设置一个公司别名帐户。 但是，您可以通过支持案例创建尽可能多的公司别名帐户，并在Dynamic Media URL或查看器嵌入代码中手动反映必要的别名。
-* Dynamic Media的现成[缓存无效](/help/assets/invalidate-cdn-cache-dynamic-media.md)功能使在Cloud Services的Dynamic Media配置页面中配置的公司和公司别名帐户的URL失效。
-* 当您在&#x200B;**[!UICONTROL 编辑Dynamic Media配置]**&#x200B;页面上配置公司别名帐户时，为了成功使缓存失效，您必须同时使&#x200B;**&#x200B; **&#x200B;[!UICONTROL 公司]&#x200B;**&#x200B;帐户和&#x200B;**&#x200B;[!UICONTROL 公司别名]**&#x200B;帐户的URL失效。
+* Dynamic Media的默认[缓存失效](/help/assets/invalidate-cdn-cache-dynamic-media.md)功能使在Cloud Services的Dynamic Media配置页面中配置的公司和公司别名帐户的URL失效。
+* 当您在&#x200B;**[!UICONTROL 编辑Dynamic Media配置]**&#x200B;页面上配置公司别名帐户时，为了成功使缓存失效，您必须同时使&#x200B;** **[!UICONTROL 公司]**&#x200B;帐户和&#x200B;**[!UICONTROL 公司别名]**&#x200B;帐户的URL失效。
 
 另请参阅[在云服务中创建Dynamic Media配置](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)
 
@@ -59,7 +59,7 @@ Dynamic Media公司别名帐户可确保用户界面中所有开箱即用的Dyna
 
    * 要使用的Dynamic Media公司别名。 名称必须只包含&#x200B;*个*&#x200B;字母（允许混合大小写）、数字、连字符和下划线。
    * 您的地区。
-   * 以前是否使用任何[规则集](/help/assets/using-rulesets-to-transform-urls.md)通过替代Dynamic Media公司帐户名实现Dynamic Media内容的服务。
+   * 以前是否使用任何[规则集](/help/assets/using-rulesets-to-transform-urls.md)通过替代Dynamic Media公司帐户名实现Dynamic Media内容的提供。
 
 1. 支持团队创建Dynamic Media别名帐户后，在Experience Manager as a Cloud Service Author实例中，选择Experience Manager as a Cloud Service徽标以访问全局导航控制台。
 1. 在控制台左侧，选择“工具”图标，然后转到&#x200B;**[!UICONTROL 云服务> Dynamic Media配置]**。

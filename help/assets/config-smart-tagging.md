@@ -21,10 +21,10 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: a3bdd3b19b52aa53927e40d5211de434f3cb970b
 workflow-type: tm+mt
-source-wordcount: '1992'
-ht-degree: 20%
+source-wordcount: '1978'
+ht-degree: 19%
 ---
 # 准备[!DNL Assets]以进行智能标记 {#configure-asset-tagging-using-the-smart-content-service}
 
@@ -33,11 +33,11 @@ ht-degree: 20%
 
 * [与Adobe Developer Console集成](#integrate-adobe-io)。
 * [训练智能内容服务](#training-the-smart-content-service)。
-* 安装最新的[[!DNL Experience Manager] 服务包](https://experienceleague.adobe.com/docs/experience-manager-release-information/aem-release-updates/aem-releases-updates.html?lang=zh-Hans)。
+* 安装最新的[[!DNL Experience Manager] 服务包](https://experienceleague.adobe.com/docs/experience-manager-release-information/aem-release-updates/aem-releases-updates.html)。
 
 >[!IMPORTANT]
 >
->有关Assets 6.5中智能标记的配置，请参阅[准备AEM以进行智能标记](https://experienceleague.adobe.com/zh-hans/docs/experience-manager-65/content/assets/administer/config-smart-tagging)。
+>有关AEM 6.5中智能标记的配置，请参阅[准备Assets以进行智能标记](https://experienceleague.adobe.com/zh-hans/docs/experience-manager-65/content/assets/administer/config-smart-tagging)。
 
 **新用户**
 
@@ -65,13 +65,13 @@ ht-degree: 20%
 
 要使用Smart Content Service API，请在Adobe Developer Console中创建集成，以获取[!DNL Experience Manager]中云配置的[!UICONTROL Assets智能标记服务设置]的[!UICONTROL API密钥]（在Adobe Developer Console集成的[!UICONTROL 客户端ID]字段中生成）、[!UICONTROL 组织ID]和[!UICONTROL 客户端密钥]。
 
-1. 在浏览器中访问[https://developer.adobe.com](https://developer.adobe.com/)。 选择适当的帐户，并确认关联的组织角色是系统&#x200B;**管理员**。
+1. 在浏览器中访问[https://developer.adobe.com](https://developer.adobe.com/)。 Select为相应的帐户，并验证关联的组织角色是否为系统&#x200B;**管理员**。
 
 1. 创建具有任何所需名称的项目。 单击&#x200B;**[!UICONTROL 添加 API]**。
 
 1. 在&#x200B;**[!UICONTROL 添加 API]** 页面中，依次选择 **[!UICONTROL Experience Cloud]** 和&#x200B;**[!UICONTROL 智能内容]**。 单击&#x200B;**[!UICONTROL 下一步]**。
 
-1. 选择&#x200B;**[!UICONTROL OAuth服务器到服务器]**。 单击&#x200B;**[!UICONTROL 下一步]**。
+1. Select **[!UICONTROL OAuth服务器到服务器]**。 单击&#x200B;**[!UICONTROL 下一步]**。
 有关如何执行此配置的详细信息，请参阅Developer Console文档，具体取决于您的要求：
 
    * 概述：
@@ -84,9 +84,9 @@ ht-degree: 20%
      * [从服务帐户(JWT)凭据迁移到OAuth服务器到服务器凭据](https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/migration)
 
 
-1. 在&#x200B;**[!UICONTROL 选择产品配置文件]**&#x200B;页面中，选择&#x200B;**[!UICONTROL 智能内容服务]**。 单击&#x200B;**[!UICONTROL 保存配置的 API]**。
+1. 在&#x200B;**[!UICONTROL Select产品配置文件]**&#x200B;页面中，选择&#x200B;**[!UICONTROL 智能内容服务]**。 单击&#x200B;**[!UICONTROL 保存配置的 API]**。
 
-   页面会显示有关配置的更多信息。 保持此页面处于打开状态，以复制这些值，并将其添加到[!DNL Experience Manager]中云配置的[!UICONTROL Assets智能标记服务设置]中，从而配置智能标记。
+   页面会显示有关配置的更多信息。 保持此页面处于打开状态，以复制这些值，并将其添加到[!DNL Experience Manager]中的[!UICONTROL Assets智能标记服务设置]云配置中，从而配置智能标记。
 
    ![Developer Console 中的 OAuth 凭据](assets/ims-configuration-developer-console.png)
 
@@ -112,7 +112,7 @@ ht-degree: 20%
    | 范围 | 将通过[Adobe Developer控制台](https://developer.adobe.com/console/)提供。 |
    | 组织 ID | 将通过[Adobe Developer控制台](https://developer.adobe.com/console/)提供。 |
 
-1. 选择您创建的配置，然后单击&#x200B;**[!UICONTROL 检查运行状况]**。
+1. Select您已创建的配置，然后单击&#x200B;**[!UICONTROL 检查运行状况]**。
 
 1. 确认检查运行状况对话框，并在配置处于正常状态时单击关闭。
 
@@ -173,7 +173,7 @@ ht-degree: 20%
 
    ![在 DAM 更新资产工作流中的流程缩略图步骤之后添加智能标记资产步骤](assets/smart-tag-in-dam-update-asset-workflow.png)
 
-1. 打开步骤的属性以修改详细信息。 在&#x200B;**[!UICONTROL 高级设置]**&#x200B;下，确保选中&#x200B;**[!UICONTROL 处理程序前进]**&#x200B;选项。
+1. 要修改详细信息，请打开步骤的属性。 在&#x200B;**[!UICONTROL 高级设置]**&#x200B;下，确保选中&#x200B;**[!UICONTROL 处理程序前进]**&#x200B;选项。
 
    ![配置DAM更新资产工作流并添加智能标记步骤](assets/smart-tag-step-properties-workflow1.png)
 
@@ -191,7 +191,7 @@ ht-degree: 20%
 
 为了使智能内容服务能够识别您的业务分类，请在一组已包含与您的业务相关的标记的资源上运行该分类。 为了有效地标记您的品牌图像，智能内容服务要求培训图像符合某些准则。 培训之后，该服务可以在类似的一组资产中应用相同的分类。
 
-您可以多次培训服务以提高其应用相关标记的能力。 在每个培训周期后，运行标记工作流并检查资产是否进行了正确标记。
+要提高其应用相关标记的能力，您可以多次培训该服务。 在每个培训周期后，运行标记工作流并检查资产是否进行了正确标记。
 
 您可以定期或根据需要培训智能内容服务。
 
@@ -207,11 +207,11 @@ ht-degree: 20%
 
 **Coherence**：用于特定标记的图像在视觉上相似。
 
-例如，将所有图像标记为`my-party`（用于培训）是不好的，因为它们视觉上并不相似。
+例如，不建议将所有图像标记为`my-gathering`（用于培训），因为它们视觉上不一致。
 
 ![用于说明培训指导原则的插图图像](/help/assets/assets/do-not-localize/coherence.png)
 
-**覆盖率**：在培训图像中使用足够多的变化。 我们的想法是提供一些合理多样化的示例，以便Experience Manager学习关注正确的事情。 如果您要在视觉上不同的图像上应用相同的标记，请至少包含每种类型的五个示例。
+**覆盖率**：在培训图像中使用足够多的变化。 其目的是提供一些合理多样化的示例，以便Experience Manager学习以确定相关功能。 如果您要在视觉上不同的图像上应用相同的标记，请至少包含每种类型的五个示例。
 
 例如，对于标记&#x200B;*模型向下姿态*，请包含与下面高亮图像类似的更多训练图像，以便服务在标记期间更准确地识别类似图像。
 
@@ -229,7 +229,7 @@ ht-degree: 20%
 
 >[!NOTE]
 >
->智能内容服务根据您的标记进行培训并将其应用于其他图像的能力取决于您用于培训的图像质量。 为获得最佳结果，Adobe建议您使用视觉上相似的图像，为每个标签培训服务。
+>智能内容服务根据您的标记进行培训并将其应用于其他图像的能力取决于培训图像的质量。 为获得最佳结果，Adobe建议您使用视觉上相似的图像，为每个标签培训服务。
 
 ### 定期训练 {#periodic-training}
 
@@ -237,7 +237,7 @@ ht-degree: 20%
 
 ![启用_smart_tags](assets/enable_smart_tags.png)
 
-为文件夹选择此选项后，[!DNL Experience Manager]将自动运行培训工作流以对文件夹资产及其标记培训智能内容服务。 默认情况下，培训工作流每周于星期六凌晨12:30运行。
+要对文件夹资产及其标记训练智能内容服务，为文件夹选择此选项后，[!DNL Experience Manager]将自动运行训练工作流。 默认情况下，培训工作流每周于星期六凌晨12:30运行。
 
 ### 按需培训 {#on-demand-training}
 
@@ -258,14 +258,16 @@ ht-degree: 20%
 
 要检查智能内容服务是否针对培训资产集中的标记进行了培训，请从“报表”控制台中查看培训工作流报表。
 
+**要查看培训报告：**
+
 1. 在[!DNL Experience Manager]界面中，转到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL Assets]** > **[!UICONTROL 报表]**。
 1. 在&#x200B;**[!UICONTROL 资产报表]**&#x200B;页面中，单击&#x200B;**[!UICONTROL 创建]**。
-1. 选择&#x200B;**[!UICONTROL 智能标记培训]**&#x200B;报表，然后单击工具栏中的&#x200B;**[!UICONTROL 下一步]**。
+1. Select **[!UICONTROL 智能标记培训]**&#x200B;报表，然后单击工具栏中的&#x200B;**[!UICONTROL 下一步]**。
 1. 指定报表的标题和描述。 在&#x200B;**[!UICONTROL 计划报告]**&#x200B;下，保持选中&#x200B;**[!UICONTROL 立即]**&#x200B;选项。 如果要安排以后的计划报告，请选择&#x200B;**[!UICONTROL 稍后]**，然后指定日期和时间。 然后，单击工具栏中的&#x200B;**[!UICONTROL 创建]**。
 1. 在&#x200B;**[!UICONTROL 资产报表]**&#x200B;页面中，选择生成的报表。 要查看报告，请单击工具栏中的&#x200B;**[!UICONTROL 查看]**。
 1. 查看报告的详细信息。
 
-   报表显示您培训的标记的培训状态。 **[!UICONTROL 培训状态]**&#x200B;列中的绿色表示已为标记培训“智能内容服务”。 黄色表示服务未针对特定标记进行完整培训。 在这种情况下，为该特定标记添加更多图像，并运行训练工作流，以便针对该标记对服务进行完整训练。
+   报表显示您培训的标记的培训状态。 **[!UICONTROL 培训状态]**&#x200B;列中的绿色表示已为标记培训“智能内容服务”。 黄色表示服务未针对特定标记进行培训。 使用标记添加更多图像并运行培训工作流以在标记上培训服务。
 
    如果您未在此报表中看到您的标记，请再次运行这些标记的培训工作流。
 
@@ -277,7 +279,7 @@ ht-degree: 20%
 
   * 无法识别图像中的细微差异。 例如，超薄衬衫和普通衬衫。
   * 无法根据图像的微小模式/部分识别标记。 例如，T恤上的徽标。
-  * 支持[!DNL Experience Manager]的区域设置支持标记。
+  * [!DNL Experience Manager]支持的区域设置支持标记。
 
 * 要搜索带有智能标记（常规或增强）的资产，请使用[!DNL Assets] Omnisearch（全文搜索）。 智能标记没有单独的搜索谓词。
 
@@ -285,4 +287,4 @@ ht-degree: 20%
 >
 >* [概述以及如何培训智能标记](enhanced-smart-tags.md)
 >* [OAuth凭据的智能标记疑难解答](config-oauth.md)
->* [有关智能标记的视频教程](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html?lang=zh-Hans)
+>* [有关智能标记的视频教程](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html)
