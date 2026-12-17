@@ -2,6 +2,7 @@
 title: 为图像服务器配置Dynamic Media发布设置
 description: 了解如何为图像服务器配置Dynamic Media发布设置，以便发布资产。 您还可以在公开资产之前对其进行测试。
 feature: Image Profiles
+contentOwner: Rick Brough
 role: User, Admin
 mini-toc-levels: 4
 solution: Experience Manager, Experience Manager Assets
@@ -22,7 +23,7 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: fd86c6733840de58b5a69d6aa612bb4dc9f3d0af
 workflow-type: tm+mt
 source-wordcount: '3748'
 ht-degree: 0%
@@ -223,7 +224,7 @@ Secure Testing可帮助您定义安全的测试环境，并根据一组可配置
 1. 请联系Adobe客户关怀部门，要求他们在您的帐户上启用安全测试。
 1. 在Adobe Experience Manager中，选择&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL Assets]** > **[!UICONTROL Dynamic Media发布设置]**。
 1. 在“图像服务器”页面的&#x200B;**[!UICONTROL 发布上下文]**&#x200B;下拉列表中，选择&#x200B;**[!UICONTROL 测试图像服务]**。
-1. 选择&#x200B;**[!UICONTROL 安全性]**&#x200B;选项卡。
+1. Select **[!UICONTROL 安全性]**&#x200B;选项卡。
 1. 对于&#x200B;**[!UICONTROL 客户端地址]**&#x200B;筛选器，请选择&#x200B;**[!UICONTROL 添加]**。
 1. 在&#x200B;**[!UICONTROL IP地址]**&#x200B;字段中，键入IP地址。
 1. 在&#x200B;**[!UICONTROL 掩码]**&#x200B;字段中，键入网络掩码。

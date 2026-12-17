@@ -21,19 +21,19 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 043ddf3fcf54e756bc8985543861619c0ef1a885
 workflow-type: tm+mt
 source-wordcount: '1079'
-ht-degree: 9%
+ht-degree: 7%
 ---
-# 排查智能标记的 OAuth 凭据问题 {#oauth-config}
+# OAuth凭据的智能标记疑难解答 {#oauth-config}
 
-需要开放授权配置才能同意[!DNL Adobe Experience Manager]应用程序以安全方式与智能内容服务交互。
+需要开放授权配置才能授予[!DNL Adobe Experience Manager]应用程序以安全方式与智能内容服务交互的同意。
 
 >[!NOTE]
 >
 > 从2024年6月起，您无法创建新的JWT凭据。 今后，仅创建OAuth服务器到服务器凭据。
-> JWT集成仅对现有AMS和内部部署用户持续工作至2025年1月。
+> JWT集成仅对现有AMS (Adobe Managed Services)和内部部署用户持续工作至2025年1月。
 
 ## 新AMS用户的OAuth配置 {#oauth-config-existing-ams-users}
 
@@ -45,20 +45,20 @@ ht-degree: 9%
 
 ## 现有AMS用户的OAuth配置 {#oauth-config-new-ams-users}
 
-在执行此方法中的任何步骤之前，您需要实施以下内容：
+在执行此过程中的任何步骤之前，您需要实施以下内容：
 
 ### 先决条件 {#prereqs-config-oauth-onprem}
 
 OAuth配置需要以下先决条件：
 
-* 在[Developer Console](https://developer.adobe.com/console/user/servicesandapis)中创建新的OAuth集成。 在以下步骤中使用`ClientID`、`ClientSecret`、`OrgID`和其他属性：
-* 在此路径`/apps/system/config in crx/de`上可找到以下文件：
+* 在[Developer Console](https://developer.adobe.com/console/user/servicesandapis)中创建新的OAuth集成。 在以下步骤中使用`ClientID`、`ClientSecret`、`OrgID`和其他属性。
+* 以下文件可在`crx/de`中的此路径`/apps/system/config`找到：
   * `com.**adobe**.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`
   * `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config`
 
-### 现有AMS和On Prem用户的OAuth配置 {#steps-config-oauth-onprem}
+### 现有AMS和本地用户的OAuth配置 {#steps-config-oauth-onprem}
 
-以下步骤可由系统管理员执行。 在[支持流程](https://experienceleague.adobe.com/zh-hans?lang=en&support-tab=home#support)之后，AMS客户可以联系Adobe代表或提交支持工单。
+系统管理员可以执行以下步骤。 在[支持流程](https://experienceleague.adobe.com/zh-hans?lang=en&support-tab=home#support)之后，AMS客户会联系Adobe代表或提交支持工单。
 
 1. 在`com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`中添加或更新以下属性：
 
@@ -71,7 +71,7 @@ OAuth配置需要以下先决条件：
    * 将`auth.access.token.request`更新至`"https://ims-na1.adobelogin.com/ims/token/v3"`
 1. 将文件重命名为`com.adobe.granite.auth.oauth.accesstoken.provider-<randomnumber>.config`。
 1. 在`com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config`中执行以下步骤：
-   * 通过新的OAuth集成，使用客户端密钥更新属性auth.ims.client.secret。
+   * 通过新的OAuth集成，使用客户端密钥更新属性`auth.ims.client.secret`。
    * 将文件重命名为`com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl-<randomnumber>.config`
 1. 在内容存储库开发控制台（例如，CRXDE）中保存所有更改。
 <!--
@@ -142,7 +142,7 @@ OAuth配置需要以下先决条件：
    >
    >提供为[!UICONTROL 服务URL]的URL无法通过浏览器访问，并生成404错误。 使用[!UICONTROL 服务URL]参数的相同值时，配置工作正常。 有关整体服务状态和维护计划，请参阅[https://status.adobe.com/zh-cn](https://status.adobe.com/zh-cn)。
 
-1. 单击&#x200B;**[!UICONTROL 下载OAuth集成的公共证书]**，然后下载公共证书文件`AEM-SmartTags.crt`。 此外，您不再需要在Adobe开发人员控制台中上传此证书。
+1. 单击&#x200B;**[!UICONTROL 下载OAuth集成的公共证书]**，然后下载公共证书文件`AEM-SmartTags.crt`。 此外，您不再需要在Adobe Developer Console中上传此证书。
 
    ![为智能标记服务创建的设置的表示形式](assets/smart-tags-download-public-cert1.png)
 
@@ -152,7 +152,7 @@ OAuth配置需要以下先决条件：
 
 要使用Smart Content Service API，请在Adobe Developer Console中创建集成，以获取[!DNL Experience Manager]中云配置的[!UICONTROL Assets智能标记服务设置]的[!UICONTROL API密钥]（在Adobe Developer Console集成的[!UICONTROL 客户端ID]字段中生成）、[!UICONTROL 技术帐户ID]、[!UICONTROL 组织ID]和[!UICONTROL 客户端密钥]。
 
-1. 在浏览器中访问[https://developer.adobe.com/console/](https://developer.adobe.com/console/)。 选择相应的帐户并验证关联的组织角色是否为系统管理员。
+1. 在浏览器中访问[https://developer.adobe.com/console/](https://developer.adobe.com/console/)。 Select相应的帐户，并验证关联的组织角色是否为系统管理员。
 
 1. 创建具有任何所需名称的项目。 单击&#x200B;**[!UICONTROL 添加 API]**。
 
@@ -162,7 +162,7 @@ OAuth配置需要以下先决条件：
 
 1. 根据需要添加/修改&#x200B;**[!UICONTROL 凭据名称]**。 单击&#x200B;**[!UICONTROL 下一步]**。
 
-1. 选择产品配置文件&#x200B;**[!UICONTROL 智能内容服务]**。 单击&#x200B;**[!UICONTROL 保存配置的API]**。 OAuth API会添加到连接的凭据下，以供进一步使用。 您可以从中复制[!UICONTROL API密钥（客户端ID）]或[!UICONTROL 生成访问令牌]。
+1. Select产品配置文件&#x200B;**[!UICONTROL 智能内容服务]**。 单击&#x200B;**[!UICONTROL 保存配置的API]**。 OAuth API会添加到连接的凭据下，以供进一步使用。 您可以从中复制[!UICONTROL API密钥（客户端ID）]或[!UICONTROL 生成访问令牌]。
 <!--
 1. On the **[!UICONTROL Select product profiles]** page, select **[!UICONTROL Smart Content Services]**. Click **[!UICONTROL Save configured API]**.
 
@@ -181,7 +181,7 @@ OAuth配置需要以下先决条件：
 
 要配置集成，请使用Adobe Developer Console集成中的[!UICONTROL 技术帐户ID]、[!UICONTROL 组织ID]、[!UICONTROL 客户端密钥]和[!UICONTROL 客户端ID]字段的值。 创建智能标记云配置允许来自[!DNL Experience Manager]部署的API请求的身份验证。
 
-1. 在[!DNL Experience Manager]中，导航到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL Cloud Service]** > **[!UICONTROL 旧版云服务]**&#x200B;以打开[!UICONTROL 云服务]控制台。
+1. 在[!DNL Experience Manager]中，导航到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 云服务]** > **[!UICONTROL 旧版云服务]**&#x200B;以打开[!UICONTROL 云服务]控制台。
 
 1. 在&#x200B;**[!UICONTROL Assets智能标记]**&#x200B;下，打开上面创建的配置。 在服务设置页面上，单击&#x200B;**[!UICONTROL 编辑]**。
 
@@ -200,4 +200,4 @@ OAuth配置需要以下先决条件：
 >
 >* [概述以及如何培训智能标记](enhanced-smart-tags.md)
 >* [配置智能标记](config-smart-tagging.md)
->* [有关智能标记的视频教程](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html?lang=zh-Hans)
+>* [有关智能标记的视频教程](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html)

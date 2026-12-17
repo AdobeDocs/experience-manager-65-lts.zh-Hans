@@ -2,6 +2,7 @@
 title: 配置Dynamic Media常规设置
 description: 了解如何在Dynamic Media中管理常规设置。 您可以在此处设置发布服务器名称和原始服务器名称，并设置图像覆盖选项。 此外，还有用于图像钝化蒙版的默认上传选项，以及用于了解如何处理PostScript、Adobe Photoshop、PDF和Adobe Illustrator文件的上传选项。
 feature: Image Profiles
+contentOwner: Rick Brough
 role: User, Admin
 mini-toc-levels: 4
 solution: Experience Manager, Experience Manager Assets
@@ -22,9 +23,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: fd86c6733840de58b5a69d6aa612bb4dc9f3d0af
 workflow-type: tm+mt
-source-wordcount: '2530'
+source-wordcount: '2525'
 ht-degree: 0%
 ---
 # 配置Dynamic Media常规设置
@@ -33,33 +34,33 @@ ht-degree: 0%
 
 * 您正在以Scene7模式运行Dynamic Media。 请参阅[在Scene7模式下启用Dynamic Media](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)。
 * 您有&#x200B;*现有* **[!UICONTROL Dynamic Media配置]** （在&#x200B;**[!UICONTROL 云服务]**&#x200B;中）。 请参阅[在云服务中创建Dynamic Media配置](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)。
-* 您是具有管理员权限的Experience Manager系统管理员。
+* 您是具有管理权限的Experience Manager系统管理员。
 
-Dynamic Media常规设置旨在供经验丰富的网站开发人员和程序员使用。 Adobe Dynamic Media建议更改这些发布设置的用户熟悉Adobe Experience Manager上的Dynamic Media以及基础图像技术。
+Dynamic Media常规设置可供经验丰富的网站开发人员和编程团队使用。 Adobe Dynamic Media建议更改这些发布设置的用户熟悉Adobe Experience Manager上的Dynamic Media以及基础图像技术。
 
 在创建帐户时，Adobe Dynamic Media会自动为贵公司提供分配的服务器。 这些服务器用于构建网站和应用程序的URL字符串。 这些URL调用特定于您的帐户。
 
-“Dynamic Media发布设置”页面建立了默认设置，用于确定如何将资源从Adobe Dynamic Media服务器传递到网站或应用程序。 如果未指定设置，则Adobe Dynamic Media服务器将根据“Dynamic Media发布设置”页面上配置的默认设置交付资源。
+“Dynamic Media发布设置”页面可建立默认设置，以确定如何将资产从Adobe Dynamic Media服务器传递到网站或应用程序。 如果未指定设置，则Adobe Dynamic Media服务器会根据“Dynamic Media发布设置”页面上配置的默认设置交付资源。
 
 另请参阅[可选 — Dynamic Media - Scene7模式设置的设置和配置](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)，了解更多可选配置任务。
 
 >[!NOTE]
 >
->在Adobe Experience Manager上从Dynamic Media Classic升级到Dynamic Media？ Dynamic Media中的“常规设置”页面和[发布设置](/help/assets/dm-publish-settings.md)页面已预填充从您的Dynamic Media Classic帐户中获取的值。 例外情况是“常规设置”页面的&#x200B;**[!UICONTROL 默认上载选项]**&#x200B;区域下列出的所有值。 这些值已在Experience Manager中。 因此，您通过Experience Manager用户界面在&#x200B;**[!UICONTROL 默认上传选项]**&#x200B;下对五个选项卡中的任何选项卡所做的任何更改都会反映在Dynamic Media中，而不是Dynamic Media Classic中。 在Dynamic Media Classic和Experience Manager上的Dynamic Media之间会维护“常规设置”页面和[发布设置](/help/assets/dm-publish-settings.md)页面中的所有其他设置和值。
+>在Adobe Experience Manager上从Dynamic Media Classic升级到Dynamic Media？ Dynamic Media中的“常规设置”页面和[发布设置](/help/assets/dm-publish-settings.md)页面已预填充从您的Dynamic Media Classic帐户中获取的值。 例外情况是“常规设置”页面的&#x200B;**[!UICONTROL 默认上载选项]**&#x200B;区域下列出的所有值。 这些值已在Experience Manager中。 因此，您在5个Experience Manager用户界面选项卡上的&#x200B;**[!UICONTROL 默认上传选项]**&#x200B;下所做的任何更改都将反映在Dynamic Media中，而不是Dynamic Media Classic中。 在Dynamic Media Classic和Experience Manager上的Dynamic Media之间会维护“常规设置”页面和[发布设置](/help/assets/dm-publish-settings.md)页面中的所有其他设置和值。
 
 **配置Dynamic Media常规设置：**
 
 1. 在Experience Manager创作模式下，选择Experience Manager徽标以访问全局导航控制台。
 1. 在左边栏中，选择工具图标，然后转到&#x200B;**[!UICONTROL Assets]** > **[!UICONTROL Dynamic Media常规设置]**。
-1. 在“服务器”页面中，设置您的&#x200B;**[!UICONTROL 已发布的服务器名称]**&#x200B;和&#x200B;**[!UICONTROL 原始服务器名称]**，然后使用这五个选项卡配置用于图像编辑以及Postscript、Photoshop、PDF和Illustrator文件的默认上载选项。
+1. 在“服务器”页面中，设置您的&#x200B;**[!UICONTROL 已发布的服务器名称]**&#x200B;和&#x200B;**[!UICONTROL 原始服务器名称]**，然后使用这五个选项卡配置用于图像编辑以及Postscript、Adobe Photoshop、PDF和Adobe Illustrator文件的默认上载选项。
 
    * [服务器](#server-general-setting)
    * [上传到应用程序](#upload-to-application)
    * [图像编辑](#image-editing-tab)选项卡
    * [PostScript](#postscript-tab)选项卡
-   * [Photoshop](#photoshop-tab)选项卡
+   * [Adobe Photoshop](#photoshop-tab)选项卡
    * [PDF](#pdf-tab)选项卡
-   * [Illustrator](#illustrator-tab)选项卡
+   * [Adobe Illustrator](#illustrator-tab)选项卡
 
    ![Dynamic Media常规设置页面](/help/assets/assets-dm/dm-general-settings.png)
    *Dynamic Media常规设置页面，已选择&#x200B;**[!UICONTROL 图像编辑]**&#x200B;选项卡。*<br><br>
@@ -79,7 +80,7 @@ Dynamic Media常规设置旨在供经验丰富的网站开发人员和程序员�
 
 * **[!UICONTROL 覆盖图像]**
 
-  Adobe Dynamic Media不允许两个文件具有相同的名称。 每个项目的Adobe Dynamic Media ID（图像名称减去文件扩展名）必须是唯一的。 由于此规则，**[!UICONTROL 上载到应用程序]**&#x200B;时发生了覆盖。 此选项的确切效果取决于您选择的指定覆盖图像选项。 这些选项指定如何上载替换图像：替换原始图像还是成为重复图像。 使用`-1`重命名重复图像。 例如，`chair.tif`被重命名为`chair-1.tif`。 这些选项会影响上载到与原始文件不同的文件夹的图像，或者文件扩展名与原始文件扩展名不同的图像，例如JPG、TIF或PNG。
+  Adobe Dynamic Media不允许两个文件具有相同的名称。 每个项目的Adobe Dynamic Media ID（图像名称减去文件扩展名）必须是唯一的。 由于此规则，**[!UICONTROL 上载到应用程序]**&#x200B;包含覆盖选项。 此选项的确切效果取决于您选择的指定覆盖图像选项。 这些选项指定如何上载替换图像：替换原始图像还是成为重复图像。 使用`-1`重命名重复图像。 例如，`chair.tif`被重命名为`chair-1.tif`。 这些选项会影响上载到与原始文件不同的文件夹的图像，或者文件扩展名与原始文件扩展名不同的图像，例如JPG、TIF或PNG。
 
   >[!NOTE]
   >
@@ -104,14 +105,14 @@ Dynamic Media常规设置旨在供经验丰富的网站开发人员和程序员�
 
 此滤镜允许您对最终取样缩小的图像微调锐化滤镜效果。 它有助于控制效果的强度、效果的半径（以像素为单位）以及被忽略的对比度阈值。
 
-“钝化蒙版”效果使用与Photoshop的“钝化蒙版”滤镜相同的选项。 与名称所暗示的相反，“钝化蒙版”是一种锐化滤镜。
+“钝化蒙版”效果使用与Adobe Photoshop的“钝化蒙版”滤镜相同的选项。 “USM锐化”是一种锐化滤镜。
 
 | “USM锐化”选项 | 描述 |
 | --- | --- |
 | **[!UICONTROL 金额]** | 必需。<br>控制应用于边缘像素的对比度大小。<br>将其视为效果的强度。 Adobe Dynamic Media中钝化蒙版的量值与Adobe Photoshop中的量值的主要区别在于Photoshop的量范围为1%到500%。 而在Adobe Dynamic Media中，值范围为`0.0`到`5.0`。 Adobe Dynamic Media中的5.0值大致相当于Photoshop中的500%；0.9值相当于90%，依此类推。 |
 | **[!UICONTROL 半径]** | 必需。<br>控制效果的半径。<br>值范围为`0`到`250`。 该效果在图像中的所有像素上运行，并从所有像素向各个方向辐射。 半径以像素为单位测量。 例如，要对2000 x 2000像素图像和500 x 500像素图像获得类似的锐化效果，应将2000 x 2000像素图像上的半径设置为2像素。 然后在500 x 500像素图像上设置一个像素的半径值。 较大的值适用于像素较多的图像。 |
 | **[!UICONTROL 阈值]** | 必需。<br>阈值是在应用钝化蒙版滤镜时忽略的对比度范围。 这种效果非常重要，因此使用此滤波器时，图像不会引入“杂色”。 值范围为`0` - `255`，这是灰度图像中的亮度阶数。 `0`=黑色，`128`=50%灰色和`255`=白色。<br>阈值为`12`将忽略肤色亮度的细微变化，以避免添加杂色，但仍会为相差的区域（如睫毛与皮肤相遇的区域）添加边缘对比度。<br>如果您有某人的面部照片，则“钝化蒙版”会影响图像的对比度部分。 例如，睫毛和皮肤相遇可产生明显对比区域，而皮肤本身光滑。 即使最光滑的皮肤也会表现出亮度值的细微变化。 如果不使用阈值，则滤镜会强调外观像素中的这些细微变化。 反过来，在增加睫毛上的对比度的同时，产生噪音和不希望的效果，增强锐利度。<br>为了避免此问题，引入了一个阈值，该阈值告知滤镜忽略对比度没有显着变化的像素，如平滑外观。<br>在前面显示的拉链图形中，请注意拉链旁边的纹理。 由于阈值过低，图像噪声难以抑制。 |
-| **[!UICONTROL 单色]** | 选择此项可取消锐化蒙版图像亮度（强度）。<br>取消选择此项可单独取消锐化蒙版每个颜色组件。 |
+| **[!UICONTROL 单色]** | Select可取消锐化蒙版图像亮度（强度）。<br>取消选择可单独取消锐化蒙版每个颜色组件。 |
 
 另请参阅[在Adobe Dynamic Media和图像服务器](/help/assets/assets/sharpening_images.pdf)上锐化图像。
 
@@ -130,7 +131,7 @@ Dynamic Media常规设置旨在供经验丰富的网站开发人员和程序员�
 | **[!UICONTROL 分辨率（像素/英寸）]** | 确定分辨率设置。 此设置确定文件中每英寸显示的像素数。 |
 | **[!UICONTROL 色彩空间]** | · **[!UICONTROL 自动检测]** — 保留文件的色彩空间。<br>· **[!UICONTROL 强制为RGB]** — 转换为RGB色彩空间。<br>· **[!UICONTROL 强制为CMYK]** — 转换为CMYK色彩空间。<br>· **[!UICONTROL 强制为灰度]** — 转换为灰度色彩空间。 |
 
-### Photoshop选项卡 {#photoshop-tab}
+### Adobe Photoshop选项卡 {#photoshop-tab}
 
 您可以从® Photoshop®文件创建模板、维护图层、指定图层的命名方式、提取文本以及指定如何将图像锚定到模板中。
 
@@ -154,13 +155,13 @@ Dynamic Media常规设置旨在供经验丰富的网站开发人员和程序员�
 | **[!UICONTROL 分辨率（像素/英寸）]** | 确定分辨率设置。 此设置确定PDF文件中每英寸显示的像素数。 默认值为150。 |
 | **[!UICONTROL 色彩空间]** | · **[!UICONTROL 自动检测]** — 保留PDF文件的色彩空间。<br>· **[!UICONTROL 强制作为RGB]** — 转换为RGB色彩空间。<br>· **[!UICONTROL 强制作为CMYK]** — 转换为CMYK色彩空间。<br>· **[!UICONTROL 强制作为灰度]** — 转换为灰度色彩空间。 |
 
-### Illustrator选项卡 {#illustrator-tab}
+### Adobe Illustrator选项卡 {#illustrator-tab}
 
 可以栅格化®文件、保持透明背景、选择分辨率以及选择颜色空间。
 
 您可以在Adobe Dynamic Media中使用Adobe® Illustrator® (AI)文件。 Adobe Dynamic Media提供上传这些文件时用于配置这些文件的命令。
 
-上传Illustrator (AI)图像文件时，可以采用各种方式设置其格式。 您可以栅格化文件、保持透明背景、选择分辨率以及选择颜色空间。 用于格式化PostScript和Illustrator文件的选项位于“上载作业选项”框中的“PostScript选项”和“Illustrator选项”下的上载屏幕上。
+上传Adobe Illustrator (AI)图像文件时，可以采用各种方式设置其格式。 您可以栅格化文件、保持透明背景、选择分辨率以及选择颜色空间。 用于格式化PostScript和Adobe Illustrator文件的选项位于“上载作业选项”框中的“PostScript选项”和“Adobe Illustrator选项”下的上载屏幕上。
 
 
 | Illustrator选项 | 描述 |
