@@ -27,14 +27,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '429'
-ht-degree: 10%
+source-wordcount: '422'
+ht-degree: 9%
 ---
 # 使用 Dynamic Media {#working-with-dynamic-media}
 
-[Dynamic Media](https://business.adobe.com/cn/products/experience-manager/assets/dynamic-media.html)可帮助按需提供丰富的可视化推销和营销资产，可自动扩展以用于Web、移动和社交网站上的使用。 使用一组主要源资产，该软件通过其全局、可扩展且性能优化的网络实时生成和交付多种丰富内容变体。
+[Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html)可帮助按需提供丰富的可视化推销和营销资产，可自动扩展以用于Web、移动和社交网站上的使用。 使用一组主要源资产，该软件通过其全局、可扩展且性能优化的网络实时生成和交付多种丰富内容变体。
 
 该软件提供交互式观看体验，包括缩放、360度旋转和视频。 它独特地整合了Adobe Experience Manager数字资产管理(Assets)解决方案的工作流，以简化和简化数字营销活动管理流程。
 
@@ -46,7 +46,7 @@ ht-degree: 10%
 
 ## 使用软件可以做什么 {#what-you-can-do-with-dynamic-media}
 
-通过软件，您可以在发布资产之前对其进行管理。 [使用数字资产](manage-assets.md)中详细说明了如何使用常规资产。 一般主题包括上传、下载、编辑和发布资源；查看和编辑属性以及搜索资源。
+通过软件，您可以在发布资产之前对其进行管理。 [使用数字资产](manage-assets.md)介绍了如何使用一般资产。 一般主题包括上传、下载、编辑和发布资产；查看和编辑属性；以及搜索资产。
 
 仅限Dynamic Media的功能包括：
 
@@ -59,7 +59,7 @@ ht-degree: 10%
 
 * [旋转集](spin-sets.md)
 * [视频](video.md)
-* [交付 Dynamic Media 资产](delivering-dynamic-media-assets.md)
+* [投放Dynamic Media Assets](delivering-dynamic-media-assets.md)
 * [管理资源](managing-assets.md)
 * [使用 Quickview 创建自定义弹出窗口](custom-pop-ups.md)
 
@@ -71,7 +71,7 @@ ht-degree: 10%
 
 ## Dynamic Media已启用与Dynamic Media已禁用 {#dynamic-media-on-versus-dynamic-media-off}
 
-您可以通过以下特征来判断软件是否已启用（打开）：
+以下特性指示软件是否已启用（打开）：
 
 * 下载或预览资源时，可以使用动态演绎版。
 * 图像集、旋转集和混合媒体集均可用。
@@ -93,13 +93,13 @@ ht-degree: 10%
 
 ### PTIFF演绎版 {#ptiff-renditions}
 
-已启用Dynamic Media的资源包括`pyramid.tiffs`。
+已启用Dynamic Media的Assets包含`pyramid.tiff`。
 
 ![chlimage_1-360](assets/chlimage_1-360.png)
 
 ### 资源视图更改 {#asset-views-change}
 
-启用软件后，您可以通过单击`+`和`-`按钮进行放大和缩小。 您还可以单击放大特定区域。 还原将您带入原始版本，您可以通过单击对角线箭头使图像变为全屏。 启用软件后，它看起来如下所示：
+启用软件后，您可以通过单击`+`和`-`按钮进行放大和缩小。 您还可以单击放大特定区域。 还原将还原原始版本，您可以通过单击对角箭头使图像变为全屏。 启用软件后，界面显示如下：
 
 ![chlimage_1-361](assets/chlimage_1-361.png)
 

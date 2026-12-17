@@ -27,9 +27,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '788'
+source-wordcount: '758'
 ht-degree: 3%
 ---
 # HTTP/2 内容交付 {#http-delivery-of-content}
@@ -38,11 +38,11 @@ Adobe 很高兴地宣布推出 HTTP/2 内容交付功能，其总体优势是性
 
 >[!NOTE]
 >
->此功能要求您使用与Adobe Experience Manager Dynamic Media捆绑在一起的现成CDN。 此功能不支持任何其他自定义CDN。
+>此功能要求您使用与Adobe Experience Manager Dynamic Media捆绑在一起的标准CDN。 此功能不支持任何其他自定义CDN。
 
 ## 什么是HTTP/2？ {#what-is-http}
 
-HTTP/2改进了浏览器和服务器的通信方式，允许更快地传输信息，同时减少所需的处理能力。
+HTTP/2改进了浏览器和服务器的通信方式。 它允许更快地传输信息，同时减少所需的处理能力。
 
 以下网站以简明扼要的方式介绍了HTTP/2及其好处：
 
@@ -50,16 +50,14 @@ HTTP/2改进了浏览器和服务器的通信方式，允许更快地传输信�
 
 ## 使用HTTP/2进行内容交付有哪些主要好处？ {#what-are-the-key-benefits-of-moving-to-http-for-content-delivery}
 
-性能改进可能大相径庭。 它基于许多因素，例如网站代码、您使用Dynamic Media的方式、消费者的设备、屏幕和位置。
+性能改进可能大相径庭。 该值基于多种因素，如网站的代码、Dynamic Media的使用情况、消费者的设备、屏幕和位置。
 
 Adobe自己的测试得到了以下结果：
 
 * 对于图像，响应速度提高了7%-28%，具体取决于设备和浏览器。 性能提升最显着的是iOS设备。
-* 对于查看者，加载时间性能提升了15%。
+* 对于查看者，加载时间性能最多提高了15%。
 
-以下演示说明了HTTP/1与HTTP/2加载之间的区别：
-
-[https://http2.akamai.com/demo](https://http2.akamai.com/demo)
+另请参阅[HTTP/2](https://techdocs.akamai.com/tutorials/docs/introducing-http-2)简介
 
 ## 我是否有资格切换到HTTP/2？ {#am-i-eligible-to-switch-over-to-http}
 
@@ -69,39 +67,39 @@ Adobe自己的测试得到了以下结果：
 * 使用Adobe捆绑的CDN（内容分发网络）作为Dynamic Media许可证的一部分。
 * 使用专用（非company-h.assetsadobe#.com）域。
 
-  如果您已经拥有专用域，则可以通过Adobe客户支持选择加入。
+  如果您已经拥有专用域，则可以通过Adobe客户支持请求激活此功能。
 
   如果您没有专用域，Adobe计划于2018年安排您过渡到HTTP/2。
 
 ## 为我的Dynamic Media帐户启用HTTP/2的过程是怎样的？ {#what-is-the-process-for-enabling-http-for-my-dynamic-media-account}
 
-您启动切换到HTTP/2的请求；不会自动为您完成此操作。
+您启动请求以启用HTTP/2；它不会自动执行。
 
-1. 要切换到HTTP/2，请启动Adobe客户支持请求。 请参阅[打开支持票证](https://experienceleague.adobe.com/zh-hans?support-solution=General&lang=en&support-tab=home#support)。
+1. 要启用HTTP/2，请启动Adobe客户支持请求。 请参阅[打开支持票证](https://experienceleague.adobe.com/?support-solution=General&lang=en&support-tab=home#support)。
 
    1. 在您的支持请求中提供以下信息：
 
       1. 主要联系人姓名、电子邮件、电话。
       1. 要转换为HTTP/2的所有域。
       1. 验证您是否使用安全HTTPS处理富媒体请求。
-      1. 验证您是否通过Adobe使用CDN，以及是否通过直接关系进行管理。
-      1. 验证您是否使用专用域。 如果您使用Dynamic Media，则使用专用域。
+      1. 验证您是否通过Adobe使用CDN，以及您是否与CDN提供商没有直接关系。
+      1. 验证您是否使用专用域。 如果您使用Dynamic Media，则必须使用专用域。
 
-   1. 客户支持部门会根据提交请求的顺序将您添加到HTTP/2客户轮候表中。
+   1. 客户支持部门会按照收到的订单请求将您添加到HTTP/2客户轮候表中。
    1. 当Adobe准备好处理您的请求时，客户支持部门会联系您以协调过渡并设置目标日期。
-   1. 完成后，您将收到通知，并且可以验证是否成功过渡到HTTP2。
+   1. 完成后，您将收到通知，并且可以验证是否成功过渡到HTTP/2。
 
-      由于浏览器未说明这一事实，因此有必要下载扩展。
+      由于浏览器不提供此信息，因此需要下载扩展。
 
-      对于Firefox和Chrome，有一个名为“HTTP/2和SPDY Indicator”的扩展。 浏览器仅安全支持http/2，因此有必要使用https调用URL进行验证。 如果支持http/2，则扩展将以蓝色Flash符号和标头“X-Firefox-Spdy”的形式指示它：“h2”。
+      对于Firefox和Chrome，有一个名为“HTTP/2和SPDY Indicator”的扩展。 浏览器仅安全支持HTTP/2，因此需要使用https调用URL进行验证。 如果支持HTTP/2，则扩展将用蓝色Flash符号和标头“X-Firefox-Spdy”来指示它：“h2”。
 
 ## 我何时可以过渡到HTTP/2？ {#when-can-i-expect-to-be-transitioned-over-to-http}
 
-请求将按照客户支持部门接收它们的顺序进行处理。
+请求将按照客户支持部门接收的顺序进行处理。
 
 >[!NOTE]
 >
->由于过渡到HTTP/2的过程涉及清除缓存，因此前置时间可能会很长。 因此，一次只能处理少数几个客户过渡。
+>由于过渡到HTTP/2的过程涉及清除缓存，因此可能会出现严重延迟。 因此，一次只能处理少数几个客户过渡。
 
 ## 迁移到HTTP/2会有什么风险？ {#what-are-the-risks-with-moving-to-http}
 
@@ -113,4 +111,4 @@ Adobe自己的测试得到了以下结果：
 
 由于浏览器未说明这一事实，因此有必要下载扩展。
 
-对于Firefox和Chrome，有一个名为“HTTP/2和SPDY Indicator”的扩展。 浏览器仅安全支持http/2，因此有必要使用https调用URL进行验证。 如果支持http/2，则扩展将以蓝色Flash符号和标题`X-Firefox-Spdy`的形式指示它： `h2`。
+对于Firefox和Chrome，有一个名为“HTTP/2和SPDY Indicator”的扩展。 浏览器仅安全支持http/2，因此有必要使用https调用URL进行验证。 如果支持http/2，扩展将用蓝色Flash符号和标头`X-Firefox-Spdy`指示它： `h2`。
