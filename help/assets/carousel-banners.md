@@ -26,18 +26,18 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 4788121f6dab71ae6dcc34b7e552798e945b0b64
 workflow-type: tm+mt
-source-wordcount: '4676'
+source-wordcount: '4611'
 ht-degree: 3%
 ---
-# 轮播横幅{#carousel-banners}
+# 轮播横幅 {#carousel-banners}
 
 轮播横幅通过轻松创建交互式轮播促销内容并将其交付到任何屏幕，使营销人员能够推动转化。
 
 创建和修改促销横幅中提供的内容可能非常耗时，从而限制您快速发布新内容或使其更具针对性的能力。 轮播横幅允许您快速创建或修改旋转横幅。 您可以添加交互功能（如链接到产品详细信息或相关资源的热点），并将它们交付到任何屏幕上，从而更快地向市场提供新的促销内容。
 
-轮播横幅由带有&#x200B;**[!UICONTROL CAROUSELSET]**&#x200B;字样的横幅指定
+带有单词[!DNL Carousel]的横幅指定轮播横幅&#x200B;**[!UICONTROL 轮播集]**
 
 ![chlimage_1-438](assets/chlimage_1-438.png)
 
@@ -61,11 +61,11 @@ ht-degree: 3%
 
 ## 快速入门：轮播横幅 {#quick-start-carousel-banners}
 
-使用轮播横幅快速启动并运行：
+要快速配置轮播横幅，请执行以下操作：
 
 1. [识别热点和图像映射变量](#identifying-hotspot-and-image-map-variables)（仅适用于使用Experience Manager Assets + Dynamic Media的客户）
 
-   首先，确定现有“快速视图”实施使用的动态变量，以便您可以在Adobe Experience Manager Assets中的轮播横幅创建过程中正确输入热点和图像映射数据。
+   识别现有Quickview实施所使用的动态变量，以便在Adobe Experience Manager Assets中创建轮播横幅期间正确输入热点和图像映射数据。
 
    >[!NOTE]
    >
@@ -93,7 +93,7 @@ ht-degree: 3%
 
 1. [发布轮播横幅](#publishing-carousel-banners)。
 
-   您可以像发布任何资源一样发布传送集。 在Assets中，导航到轮播集并将其选中，然后选择&#x200B;**[!UICONTROL 发布]**。 发布轮播集将激活URL和嵌入字符串。
+   像发布任何资源一样发布传送集。 在Assets中，导航到轮播集并将其选中，然后选择&#x200B;**[!UICONTROL 发布]**。 发布轮播集将激活URL和嵌入字符串。
 
 1. 执行下列操作之一：
 
@@ -101,13 +101,13 @@ ht-degree: 3%
 
      * [将轮播横幅与现有概览集成](#integrating-the-carousel-banner-with-an-existing-quickview)。 如果您使用第三方Web内容管理系统，则必须将新的轮播横幅与网站上现有的概览实施集成。
 
-   * [在Experience Manager中将轮播横幅添加到您的网站](/help/assets/adding-dynamic-media-assets-to-pages.md)如果您是Experience Manager Sites客户，则可以使用交互式媒体组件将轮播集直接添加到Experience Manager中的页面。
+   * [在Experience Manager中将轮播横幅添加到您的网站](/help/assets/adding-dynamic-media-assets-to-pages.md)。 如果您是Experience Manager Sites客户，则可以使用交互式媒体组件，直接将轮播集添加到Experience Manager中的页面。
 
 要编辑传送集，请参阅[编辑传送集](#editing-carousel-sets)。 此外，您还可以查看和编辑[轮播集属性](manage-assets.md#editing-properties)。
 
 ## 识别热点和图像映射变量 {#identifying-hotspot-and-image-map-variables}
 
-首先，标识现有Quickview实施使用的动态变量，以便您可以在Experience Manager Assets中的轮播集创建过程中正确输入热点或图像映射数据。
+首先，确定现有Quickview实施在Experience Manager Assets中创建轮播集期间用于正确输入热点或图像映射数据的动态变量。
 
 在Experience Manager Assets中将热点或图像映射添加到横幅图像时，请为每个热点或图像映射分配SKU和可选的额外变量。 此类变量稍后用于匹配热点或图像映射与概览内容。
 
@@ -115,13 +115,13 @@ ht-degree: 3%
 >
 >如果您是Experience Manager Assets或媒体客户，请发布URL或嵌入代码，然后与第三方内容管理系统集成，并手动识别热点和图像映射。
 
-正确标识要与热点或图像映射数据关联的变量的数量和类型很重要。 添加到横幅图像的每个热点或图像映射都必须包含足够的信息，才能明确识别现有后端系统中的产品。 同时，每个热点或图像映射所包含的数据不能超过所需数。 这是因为这会使数据录入过程过于复杂和进行中的热点或者图像映射管理更加容易出错。
+正确识别变量的数量和类型以与热点或图像映射数据关联很重要。 添加到横幅图像的每个热点或图像映射都必须包含足够的信息，才能在现有后端系统中明确识别产品。 同时，每个热点或图像映射所包含的数据不能超过所需数。 这使得数据输入过程复杂且持续的热点或图像映射管理更加困难。
 
 有多种不同的方法可以识别一组要用于热点或图像映射数据的变量。
 
-有时，咨询负责现有Quickview实施的IT专家就足够了。 他们可能会知道在系统中标识概览所需的最小数据集。 但是，通常也可以简单地分析前端代码的现有行为。
+有时，咨询负责现有Quickview实施的IT团队便已足够。 他们知道在系统中标识概览所需的最小数据集。 但是，可以分析前端代码的现有行为。
 
-大多数概览实施都使用以下范例：
+大多数概览实施都使用以下模型：
 
 * 用户在网站上激活用户界面元素。 例如，点按&#x200B;**[!UICONTROL 概览]**&#x200B;按钮。
 * 如果需要，网站会向后端发送Ajax请求以加载概览数据或内容。
@@ -130,7 +130,7 @@ ht-degree: 3%
 
 然后，方法是访问实施概览功能的现有网站的不同区域。 触发快速视图，并捕获网页为加载快速视图数据或内容而发送的Ajax URL。
 
-通常，您无需使用任何专门的调试工具。 现代Web浏览器的功能是Web检查器，这些检查器可以完成适当的工作。 以下是一些包含Web检查器的Web浏览器示例：
+通常，您无需使用任何专门的调试工具。 现代Web浏览器的功能是Web检查器满足这些要求的。 以下是一些包含Web检查器的Web浏览器示例：
 
 * 要在Google Chrome中查看所有传出的HTTP请求，请按F12 (Windows)或Command-Option-I (Mac)打开“开发人员工具”面板，然后选择“网络”选项卡。
 * 在Firefox中，您可以通过按F12 (Windows)或Command-Option-I (Mac)并使用其“网络”选项卡来激活Firebug插件，也可以使用内置的检查器工具及其“网络”选项卡。
@@ -139,7 +139,7 @@ ht-degree: 3%
 
 现在，在网络日志中找到Quickview Ajax URL，并复制记录的URL以供将来分析。 通常，在触发概览时，会向服务器发送大量请求。 通常，快速视图Ajax URL是列表中的第一个页面之一。 它具有复杂的查询字符串部分或路径，并且其响应MIME类型为`text/html`、`text/xml`或`text/javascript`。
 
-在此过程中，请务必访问网站的不同区域，以及不同的产品类别和类型。 原因是概览的URL具有给定网站类别共有的部分，但只有在访问网站的其他区域时才发生更改。
+在此过程中，请务必访问网站的不同区域，以及不同的产品类别和类型。 概观URL具有给定网站类别共有的部分，但只有在访问网站的其他区域时才发生更改。
 
 最简单的例子是，概观URL中的唯一变量部分是产品SKU。 在这种情况下，将hotspot或图像映射添加到横幅图像时，SKU值是唯一需要的数据块。
 
@@ -153,10 +153,10 @@ ht-degree: 3%
    <td>单个SKU，在查询字符串中找到。</td>
    <td><p>记录的概览URL包括：</p>
     <ul>
-     <li><p><code>https://server/json?productId=866558&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1196184&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1081492&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1898294&source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=866558&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1196184&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1081492&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1898294&amp;source=100</code></p> </li>
     </ul> <p>URL中的唯一变量部分是<code>productId=</code>查询字符串参数的值，它显然是SKU值。 因此，热点或图像映射只需要使用如下值填充的SKU字段 <code>866558,</code> <code>1196184,</code> <code>1081492,</code> <code>1898294.</code></p> </td>
   </tr>
   <tr>
@@ -172,9 +172,9 @@ ht-degree: 3%
    <td>查询字符串中的SKU和类别ID。</td>
    <td><p>记录的概览URL包括：</p>
     <ul>
-     <li><p><code>https://server/quickView/product/?category=1100004&prodId=305466</code></p> </li>
-     <li><p><code>https://server/quickView/product/?category=1100004&prodId=310181</code></p> </li>
-     <li><p><code>https://server/quickView/product/?category=1740148&prodId=308706</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1100004&amp;prodId=305466</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1100004&amp;prodId=310181</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1740148&amp;prodId=308706</code></p> </li>
     </ul> <p>在这种情况下，URL包含两个不同的部分。 SKU存储在<code>prodId</code>参数中，类别ID存储在<code>category=</code>参数中。</p> <p>因此，热点/图像映射定义是对。 即SKU值和名为<code>categoryId</code>的额外变量。 生成的对如下所示：</p>
     <ul>
      <li><p>SKU是<strong><code>305466</code></strong>，<code>categoryId</code>是<code>1100004</code>。</p> </li>
@@ -208,24 +208,24 @@ ht-degree: 3%
 
    * 在页面中间附近，选择&#x200B;**[!UICONTROL 点按以打开资产选择器]**。
 
-   选择以选择要包含在轮播集中的资源。 选定资产上有一个复选标记图标。 完成后，在页面的右上角附近，选择&#x200B;**[!UICONTROL 选择]**。
+   要包含在轮播集中的Select资源。 选定资产上有一个复选标记图标。 完成后，在页面的右上角附近，选择&#x200B;**[!UICONTROL Select]**。
 
-   借助资产选择器，您可以通过键入关键字并点按或单击&#x200B;**[!UICONTROL 返回]**&#x200B;来搜索资产。 您还可以应用过滤器来优化搜索结果。 您可以按路径、收藏集、文件类型和标记进行过滤。 选择筛选器，然后选择工具栏上的&#x200B;**[!UICONTROL 筛选器]**&#x200B;图标。 点按“视图”图标并选择&#x200B;**[!UICONTROL 列视图]**、**[!UICONTROL 卡片视图]**&#x200B;或&#x200B;**[!UICONTROL 列表视图]**&#x200B;可更改视图。
+   借助资产选择器，您可以通过键入关键字并点按或单击&#x200B;**[!UICONTROL 返回]**&#x200B;来搜索资产。 要优化搜索结果，请应用过滤器。 您可以按路径、收藏集、文件类型和标记进行过滤。 Select筛选器，然后选择工具栏上的&#x200B;**[!UICONTROL 筛选器]**&#x200B;图标。 点按“视图”图标并选择&#x200B;**[!UICONTROL 列视图]**、**[!UICONTROL 卡片视图]**&#x200B;或&#x200B;**[!UICONTROL 列表视图]**&#x200B;可更改视图。
 
    有关详细信息，请参阅[使用选择器](/help/assets/working-with-selectors.md)。
 
-1. 继续添加幻灯片，直到在轮播集中添加了所有要旋转的图像为止。
+1. 继续添加幻灯片。 在轮播集中添加要旋转浏览的所有图像。
 1. （可选）执行下列任一操作：
 
-   * 如有必要，请拖动幻灯片以重新排序集合列表中的图像。
+   * 如有必要，请拖动幻灯片以对集列表中的图像重新排序。
    * 要删除图像，请选择该图像，然后在工具栏上选择&#x200B;**[!UICONTROL 删除幻灯片]**。
 
    * 要应用预设，请在页面右上角附近选择预设下拉列表，然后选择要应用于该设置的预设。
 
-   要删除幻灯片，请选择幻灯片，然后在工具栏上选择&#x200B;**[!UICONTROL 删除幻灯片]**。 要移动幻灯片，请选择重新排序图标，然后按住并移动到所需位置。
+   要删除幻灯片，请选择幻灯片，然后在工具栏上选择&#x200B;**[!UICONTROL 删除幻灯片]**。 要移动幻灯片，请选择并按住重新排序图标，并将其移动到所需位置。
 
 1. 在幻灯片中添加图像后，您可以向图像添加热点、图像映射，或同时添加这两者。 查看[将热点或图像映射添加到图像横幅](#adding-hotspots-or-image-maps-to-an-image-banner)。
-1. 您可以更改轮播集的视觉设计和行为。 选择&#x200B;**[!UICONTROL 行为]**&#x200B;和&#x200B;**[!UICONTROL 外观]**&#x200B;选项卡，并调整轮播横幅的显示方式或特定组件的行为。 有关如何使用查看器编辑器的详细信息，请参阅[管理查看器预设](/help/assets/viewer-presets.md)。
+1. 您可以更改轮播集的视觉设计和行为。 Select **[!UICONTROL 行为]**&#x200B;和&#x200B;**[!UICONTROL 外观]**&#x200B;选项卡，并调整轮播横幅的显示方式或特定组件的行为。 有关如何使用查看器编辑器的详细信息，请参阅[管理查看器预设](/help/assets/viewer-presets.md)。
 
    >[!NOTE]
    >
@@ -241,7 +241,7 @@ ht-degree: 3%
 
    您还可以预览轮播横幅的显示方式。 查看[（可选）预览轮播横幅](#optional-previewing-carousel-banners)。
 
-1. 完成后选择&#x200B;**[!UICONTROL 保存]**。
+1. Select **[!UICONTROL 完成时保存]**。
 
 ## 将热点或图像映射添加到图像横幅 {#adding-hotspots-or-image-maps-to-an-image-banner}
 
@@ -278,8 +278,8 @@ ht-degree: 3%
 **要将热点或图像映射添加到图像横幅：**
 
 1. 在Assets中，导航到要使其成为交互式内容的轮播集。
-1. 选择轮播集并选择&#x200B;**[!UICONTROL 编辑]**。 此时将打开轮播查看器编辑器。
-1. 选择要使其成为交互式幻灯片的幻灯片。
+1. Select轮播集并选择&#x200B;**[!UICONTROL 编辑]**。 此时将打开轮播查看器编辑器。
+1. Select要使其交互的幻灯片。
 1. 在页面的左上角附近，选择&#x200B;**[!UICONTROL 热点]**&#x200B;或&#x200B;**[!UICONTROL 图像映射]**。
 1. 执行以下任一操作：
 
@@ -288,23 +288,23 @@ ht-degree: 3%
 
    如有必要，请将热点或图像映射拖动到新位置。 根据需要添加更多热点或图像映射。
 
-   要删除热点或图像映射，请选择&#x200B;**[!UICONTROL 操作]**&#x200B;选项卡。 在&#x200B;**[!UICONTROL 映射和热点]**&#x200B;标题下，从&#x200B;**[!UICONTROL 选定类型]**&#x200B;下拉菜单中，选择要删除的热点或图像映射的名称。 选择菜单旁边的&#x200B;**[!UICONTROL 垃圾桶]**&#x200B;图标，然后选择&#x200B;**[!UICONTROL 删除]**。
+   要删除热点或图像映射，请选择&#x200B;**[!UICONTROL 操作]**&#x200B;选项卡。 在&#x200B;**[!UICONTROL 映射和热点]**&#x200B;标题下，从&#x200B;**[!UICONTROL 选定类型]**&#x200B;下拉菜单中，选择要删除的热点或图像映射的名称。 Select菜单旁边的&#x200B;**[!UICONTROL 垃圾桶]**&#x200B;图标，然后选择&#x200B;**[!UICONTROL 删除]**。
 
-1. 在“名称”文本字段中，键入热点或图像映射的名称。 此名称还显示在&#x200B;**[!UICONTROL 映射和热点]**&#x200B;下拉列表中。 提供名称可让您在决定将来更改热点或图像映射时轻松识别它。
+1. 在“名称”文本字段中，键入热点或图像映射的名称。 此名称还会显示在&#x200B;**[!UICONTROL 映射和热点]**&#x200B;下拉列表中。 提供名称可让您轻松识别热点或图像映射。 如果需要，您可以在将来更改它。
 1. 在&#x200B;**[!UICONTROL 操作]**&#x200B;选项卡中执行以下操作之一：
 
-   * 选择&#x200B;**[!UICONTROL 概览]**。
+   * Select **[!UICONTROL 概览]**。
 
-     * 如果您是Experience Manager Sites客户，请选择“产品选取器”图标（放大镜）以打开“选择产品”页面。 选择要使用的产品，然后选择页面右上角的复选标记，以便您可以返回到轮盘横幅编辑器。
+     * 如果您是Experience Manager Sites客户，请选择产品选取器图标（放大镜）以打开Select产品页面。 Select要使用的产品，然后选择页面右上角的复选标记，以便您可以返回到轮盘横幅编辑器。
      * 如果您不是Experience Manager Sites客户
 
        * 如果要定义热点变量，请参阅[识别这些变量](#identifying-hotspot-and-image-map-variables)。
        * 然后，手动输入SKU值。 在“SKU值”文本字段中，键入产品的SKU（库存单位），它是您提供的每个不同产品或服务的唯一标识符。 输入的SKU值会自动填充概览模板的变量部分，以便系统知道将点按的热点与特定SKU的概览相关联。
-       * （可选）如果概览中还有其他变量必须用来进一步标识产品，请选择&#x200B;**[!UICONTROL 添加通用变量]**。 在文本字段中，指定一个额外的变量。 例如， category=Mens是一个添加的变量。
+       * （可选）如果概览中还有其他变量必须用来进一步标识产品，请选择&#x200B;**[!UICONTROL 添加通用变量]**。 在文本字段中，指定一个额外的变量。 例如， category=Menswear是添加的变量。
 
        * 有关详细信息，请参阅[使用选择器](/help/assets/working-with-selectors.md)。
 
-   * 选择&#x200B;**[!UICONTROL 超链接]**。
+   * Select **[!UICONTROL 超链接]**。
 
      * 如果您是Experience Manager Sites客户，请选择站点选择器图标（文件夹）以导航到URL。
        >[!NOTE]
@@ -317,9 +317,9 @@ ht-degree: 3%
 
    有关详细信息，请参阅[使用选择器](/help/assets/working-with-selectors.md)。
 
-   * 选择&#x200B;**[!UICONTROL 体验片段]**。
+   * Select **[!UICONTROL 体验片段]**。
 
-     * 如果您是Experience Manager Sites客户，请选择“搜索”图标（放大镜）以打开“体验片段”页面。 选择要使用的体验片段，然后选择页面右上角的&#x200B;**[!UICONTROL 选择]**，以便您可以返回热点管理页面。
+     * 如果您是Experience Manager Sites客户，请选择“搜索”图标（放大镜）以打开“体验片段”页面。 Select要使用的体验片段，然后选择该页面右上角的&#x200B;**[!UICONTROL Select]**，以便您可以返回热点管理页面。
        查看[体验片段](/help/sites-authoring/experience-fragments.md)。
 
      * 指定体验片段在横幅上显示的宽度和高度。
@@ -361,9 +361,9 @@ ht-degree: 3%
 1. 执行以下任一操作：
 
    * 将鼠标悬停在轮播集资源上，然后选择&#x200B;**[!UICONTROL 编辑]**（铅笔图标）。
-   * 将鼠标悬停在轮播集资源上，选择&#x200B;**[!UICONTROL 选择]**（复选标记图标），然后选择工具栏上的&#x200B;**[!UICONTROL 编辑]**。
+   * 将鼠标悬停在轮播集资源上，选择&#x200B;**[!UICONTROL Select]**（复选标记图标），然后选择工具栏上的&#x200B;**[!UICONTROL 编辑]**。
 
-   * 选择一个轮播集资源，然后在页面的左上角选择&#x200B;**[!UICONTROL 编辑]**（铅笔图标）。
+   * Select a Carousel Set资源，然后在页面的左上角选择&#x200B;**[!UICONTROL 编辑]**（铅笔图标）。
 
 1. 要编辑轮播集，请执行以下任一操作：
 
@@ -384,11 +384,11 @@ ht-degree: 3%
 
 ## （可选）预览轮播横幅 {#optional-previewing-carousel-banners}
 
-您可以使用“预览”来查看轮播横幅向客户显示的方式，并测试轮播横幅热点和图像映射以确保它们按预期运行。
+您可以使用“预览”来查看向客户显示的轮播横幅。 为确保它们按预期运行，请测试轮播横幅热点和图像映射。
 
 如果对轮播横幅满意，则可以发布该横幅。
 请参阅[在网页上嵌入视频查看器或图像查看器](/help/assets/embed-code.md)。
-请参阅[将URL链接到您的Web应用程序](/help/assets/linking-urls-to-yourwebapplication.md)。 如果您的交互式内容包含具有相对URL的链接，尤其是指向Experience Manager Sites页面的链接，则基于URL的链接方法不可用。
+请参阅[将URL链接到您的Web应用程序](/help/assets/linking-urls-to-yourwebapplication.md)。 如果您的交互式内容具有带相对URL的链接（例如指向Experience Manager Sites页面的链接），则基于URL的链接方法不可用。
 请参阅[将Dynamic Media Assets添加到页面](/help/assets/adding-dynamic-media-assets-to-pages.md)。
 
 您可以从轮播编辑器（首选方法）或&#x200B;**[!UICONTROL 查看器]**&#x200B;列表中预览轮播横幅。
@@ -402,14 +402,14 @@ ht-degree: 3%
    ![experience_fragment-carouselbanner-viewerdropdown](assets/experience_fragment-carouselbanner-viewerdropdown.png)
 
 1. 选择&#x200B;**[!UICONTROL 预览]**。
-1. 选择图像上的热点或图像映射，以便测试其关联的操作。
+1. Select图像上的热点或图像映射，以便您测试其关联的操作。
 
 **要从查看器列表中预览轮播横幅：**
 
 1. 在&#x200B;**[!UICONTROL Assets]**&#x200B;中，导航到您创建的现有轮播横幅，然后选择以将其打开。
 1. 在“预览”页面的左上角附近，选择“内容”图标。
 1. 在页面左侧面板中的&#x200B;**[!UICONTROL 查看器]**&#x200B;列表中，选择要使用的轮播横幅查看器预设的名称。
-1. 选择图像上的热点或图像映射，以便测试其关联的操作。
+1. Select图像上的热点或图像映射，以便您测试其关联的操作。
 
 ## 发布轮播横幅 {#publishing-carousel-banners}
 
@@ -429,9 +429,9 @@ ht-degree: 3%
 
 >[!NOTE]
 >
->如果您是Experience Manager Sites客户，则可以通过将交互式媒体组件拖动到页面，将轮播横幅直接添加到页面。 请参阅[将Dynamic Media资源添加到页面](/help/assets/adding-dynamic-media-assets-to-pages.md)。
+>如果您是Experience Manager Sites客户，则可以通过将交互式媒体组件拖动到页面，将轮播横幅直接添加到页面。 请参阅[将Dynamic Media Assets添加到页面](/help/assets/adding-dynamic-media-assets-to-pages.md)。
 
-但是，如果您是独立的Experience Manager assets客户，则可以手动将轮播横幅添加到网站登陆页面，如本节所述。
+但是，如果您是独立的Experience Manager Assets客户，则可以手动将轮播横幅添加到您的网站登陆页面，如本节所述。
 
 1. 复制已发布的轮播集的嵌入代码。
 请参阅[在网页上嵌入视频查看器或图像查看器](/help/assets/embed-code.md)。
@@ -445,7 +445,7 @@ ht-degree: 3%
 >
 >仅当您是独立的Experience Manager Assets客户时，此步骤才适用。
 
-此过程的最后一步是将轮播横幅与网站上现有的概览实施集成。 每个概览实施都是独一无二的，因此需要涉及前端IT人员帮助的具体方法。
+此过程的最后一步是将轮播横幅与网站上现有的概览实施集成。 每个概览实施都是独一无二的，因此需要涉及前端IT团队帮助的具体方法。
 
 现有的概览实施通常表示在网页上发生的一系列相互关联的操作，顺序如下：
 
@@ -457,9 +457,9 @@ ht-degree: 3%
 1. 前端代码可以选择将加载的概览数据转换为HTML呈现形式。
 1. 前端代码显示一个模式对话框或面板，并在屏幕上为最终用户渲染HTML内容。
 
-这些调用不代表网页逻辑可以从任意步骤中调用的独立公共API调用。 相反，它是一个链接调用，其中每个下一步都隐藏在上一步的最后阶段（回调）中。
+这些调用不表示网页逻辑可以从任意步骤调用的独立公共API调用。 相反，它是一个链接调用，其中每个下一步都隐藏在上一步的最后阶段（回调）中。
 
-在轮播横幅替换步骤1或部分步骤2的同时，当用户点按轮播横幅内的热点或图像映射时，这种交互由查看器处理。 查看器会向网页返回一个事件，其中包含之前添加的所有热点或图像映射数据。
+当用户点按轮播横幅中的热点或图像映射时，查看器会处理交互，替换步骤1或部分步骤2。 查看器会向网页返回一个事件，其中包含之前添加的所有热点或图像映射数据。
 
 在此类事件处理程序中，前端代码执行以下操作：
 
@@ -475,7 +475,7 @@ Experience Manager Assets返回的嵌入代码已具有标记为注释掉的现�
 
 请参阅[识别热点和图像映射变量](#identifying-hotspot-and-image-map-variables)。
 
-触发概观URL和激活概览面板的最后一步很可能需要IT部门的前端IT人员的协助。 他们最了解如何从适当的步骤准确触发概览实施，并拥有现成的概观URL。
+触发概观URL和激活概览面板的最后一步需要您IT部门的前端IT团队的协助。 他们最清楚如何从正确的步骤中准确触发概览实施。 它们具有现成的概览URL。
 
 ## 使用 Quickview 创建自定义弹出窗口 {#using-quickviews-to-create-custom-pop-ups}
 

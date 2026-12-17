@@ -24,23 +24,23 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8195d9ca3e7bf4beda02a52a0c1c4fc191e300cf
 workflow-type: tm+mt
-source-wordcount: '6652'
-ht-degree: 4%
+source-wordcount: '6526'
+ht-degree: 3%
 ---
 # 配置 Dynamic Media——Scene7 模式{#configuring-dynamic-media-scene-mode}
 
-如果您使用针对不同环境（如开发、暂存和生产）设置的Adobe Experience Manager，请为每个环境配置Dynamic Media云服务。
+如果您在不同的环境中使用Adobe Experience Manager，请为每个环境配置Dynamic Media云服务。
 
 ## Dynamic Media - Scene7模式的架构图 {#architecture-diagram-of-dynamic-media-scene-mode}
 
 以下架构图描述了Dynamic Media - Scene7模式的工作方式。
 
-借助新架构，Experience Manager负责主源资产并与Dynamic Media同步，以进行资产处理和发布：
+借助新架构，Experience Manager负责主源资源并与Dynamic Media同步，以进行资源处理和发布：
 
 1. 将主源资产上传到Experience Manager后，会将其复制到Dynamic Media。 届时，Dynamic Media将处理所有资源处理和演绎版生成，例如视频编码和图像的动态变量。
-(在Dynamic Media - Scene7模式下，默认上传文件大小为2 GB或更小。 要启用大小为2 GB（最大为15 GB）的上传文件，请参阅[（可选）配置Dynamic Media - Scene7模式以上传大于2 GB](#optional-config-dms7-assets-larger-than-2gb)的资产。)
+(Dynamic Media - Scene7模式默认为2 GB或更小。 要启用最大15 GB的上传，请参阅[（可选）配置Dynamic Media - Scene7模式以上传大于2 GB](#optional-config-dms7-assets-larger-than-2gb)的资产。)
 1. 生成呈现版本后，Experience Manager可以安全地访问和预览远程Dynamic Media呈现版本（不会将二进制文件发送回Experience Manager实例）。
 1. 在内容准备好发布并批准后，它会触发Dynamic Media服务将内容推出到Delivery Server，并在CDN（内容分发网络）处缓存内容。
 
@@ -48,7 +48,7 @@ ht-degree: 4%
 
 >[!IMPORTANT]
 >
->以下功能列表要求您使用随Adobe Experience Manager - Dynamic Media捆绑在一起的现成CDN。 这些功能不支持任何其他自定义CDN。
+>以下功能列表要求您使用与Adobe Experience Manager - Dynamic Media捆绑在一起的标准CDN。 这些功能不支持任何其他自定义CDN。
 >
 >* [智能图像处理](/help/assets/imaging-faq.md)
 >* [缓存失效](/help/assets/invalidate-cdn-cache-dynamic-media.md)
@@ -59,13 +59,13 @@ ht-degree: 4%
 
 ## 在Scene7模式下启用Dynamic Media {#enabling-dynamic-media-in-scene-mode}
 
-默认情况下已禁用[Dynamic Media](https://business.adobe.com/cn/products/experience-manager/assets/dynamic-media.html)。 要利用Dynamic Media功能，您必须启用它。
+默认情况下，Adobe禁用[Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html)。 要使用Dynamic Media功能，必须启用它。
 
 >[!WARNING]
 >
->Dynamic Media - Scene7模式仅适用于&#x200B;*Experience Manager创作实例*。 因此，您必须在Experience Manager创作实例上配置`runmode=dynamicmedia_scene7`，*而非* Experience Manager发布实例。
+>Dynamic Media - Scene7模式仅适用于&#x200B;*Experience Manager创作实例*。 因此，您必须在Experience Manager创作实例上配置`runmode=dynamicmedia_scene7`，而不是在Experience Manager发布实例上配置。
 
-要启用Dynamic Media，请在终端窗口中输入以下内容（使用的示例端口为4502），以从命令行中使用`dynamicmedia_scene7`运行模式启动Experience Manager：
+要启用Dynamic Media，请在终端窗口中输入以下命令，以从命令行使用`dynamicmedia_scene7`运行模式配置Experience Manager（使用的示例端口为4502）：
 
 ```shell {.line-numbers}
 java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=500000 -jar cq-quickstart-6.5.0.jar -gui -r author,dynamicmedia_scene7 -p 4502
@@ -91,14 +91,14 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
 
 功能包18912的安装是&#x200B;*可选*。
 
-功能包18912允许您通过FTP批量引入资源，或在Experience Manager上将资源从Dynamic Media — 混合模式或Dynamic Media Classic迁移到Dynamic Media - Scene7模式。 它可从[Adobe Professional Services](https://business.adobe.com/cn/customers/consulting-services/main.html)获得。
+功能包18912允许您通过FTP批量摄取资源，或将资源从Dynamic Media — 混合或Dynamic Media Classic迁移到Experience Manager上的Dynamic Media - Scene7模式。 它可从[Adobe Professional Services](https://business.adobe.com/customers/consulting-services/main.html)获得。
 
 有关详细信息，请参阅[安装功能包18912以进行批量资源迁移](/help/assets/bulk-ingest-migrate.md)。
 
 ## 在Cloud Services中创建Dynamic Media配置 {#configuring-dynamic-media-cloud-services}
 
 <!--
-**Before you configure Dynamic Media** - After you receive your provisioning email with Dynamic Media credentials, you must open the [Dynamic Media Classic desktop application](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=zh-Hans#getting-started), then sign in to your account to change your password. The password provided in the provisioning email is system-generated and intended to be a temporary password only. It is important that you update the password so that Dynamic Media Cloud Service is set up with the correct credentials.
+**Before you configure Dynamic Media** - After you receive your provisioning email with Dynamic Media credentials, you must open the [Dynamic Media Classic desktop application](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started), then sign in to your account to change your password. The password provided in the provisioning email is system-generated and intended to be a temporary password only. It is important that you update the password so that Dynamic Media Cloud Service is set up with the correct credentials.
 
    ![dynamicmediaconfiguration2updated](assets/dynamicmediaconfiguration2updated.png)
 
@@ -107,9 +107,9 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
 
 1. 在Experience Manager创作模式下，选择Experience Manager徽标以访问全局导航控制台并选择“工具”图标，然后转到&#x200B;**[!UICONTROL Cloud Services]** > **[!UICONTROL Dynamic Media配置]**。
 1. 在“Dynamic Media配置浏览器”页面的左侧窗格中，选择&#x200B;**[!UICONTROL 全局]** （不要选择&#x200B;**[!UICONTROL 全局]**&#x200B;左侧的文件夹图标），然后选择&#x200B;**[!UICONTROL 创建]**。
-1. 在&#x200B;**[!UICONTROL 创建Dynamic Media配置]**&#x200B;页面上，输入标题、Dynamic Media帐户电子邮件地址和密码，然后选择您所在的区域。 此信息由Adobe在配置电子邮件中提供给您。 如果您没有收到电子邮件，请联系Adobe客户支持。
+1. 在&#x200B;**[!UICONTROL 创建Dynamic Media配置]**&#x200B;页面上，输入标题、Dynamic Media帐户电子邮件地址和密码，然后选择您所在的区域。 Adobe在配置电子邮件中提供此信息。 如果您没有收到电子邮件，请联系Adobe客户支持。
 
-   选择&#x200B;**[!UICONTROL 连接到Dynamic Media]**。
+   Select **[!UICONTROL 连接到Dynamic Media]**。
 
 1. 在&#x200B;**[!UICONTROL 更改密码]**&#x200B;对话框的&#x200B;**[!UICONTROL 新密码]**&#x200B;字段中，输入包含8-25个字符的新密码。 密码必须至少包含以下项之一：
 
@@ -120,13 +120,13 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
 
    **[!UICONTROL 当前密码]**&#x200B;字段刻意预填充并隐藏在交互中。
 
-   如有必要，可以通过选择密码眼睛图标显示密码来检查已键入或重新键入的密码的拼写。 再次选择图标可隐藏密码。
+   如有必要，可以通过选择密码图标显示密码来检查已键入或重新键入的密码的拼写。 再次Select图标以隐藏密码。
 
 1. 在&#x200B;**[!UICONTROL 重复密码]**&#x200B;字段中，重新键入新密码，然后选择&#x200B;**[!UICONTROL 完成]**。
 
    当您在&#x200B;**[!UICONTROL 创建Dynamic Media配置]**&#x200B;页面的右上角选择&#x200B;**[!UICONTROL 保存]**&#x200B;时，将保存新密码。
 
-   如果您在&#x200B;**[!UICONTROL 更改密码]**&#x200B;对话框中选择了&#x200B;**[!UICONTROL 取消]**，则在保存新创建的Dynamic Media配置时，仍必须输入新密码。
+   如果在&#x200B;**[!UICONTROL 更改密码]**&#x200B;对话框中选择&#x200B;**[!UICONTROL 取消]**，则在保存新的Dynamic Media配置时，仍必须输入新密码。
 
    另请参阅[将密码更改为Dynamic Media](#change-dm-password)。
 
@@ -145,7 +145,7 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
 
    * **[!UICONTROL 正在发布Assets]** — 您可以从以下三个选项中进行选择：
      * **[!UICONTROL 立即]**&#x200B;表示上传资产时，系统会摄取资产并立即提供URL/嵌入。 发布资产无需用户干预。
-     * **[!UICONTROL 激活时]**&#x200B;意味着必须先明确发布资产，然后才能提供URL/嵌入链接。<br><!-- CQDOC-17478, Added March 9, 2021-->从Experience Manager 6.5.8开始，Experience Manager发布实例仅在&#x200B;**[!UICONTROL 激活时]**&#x200B;发布模式下反映准确的Dynamic Media元数据值，如`dam:scene7Domain`和`dam:scene7FileStatus`。 转到Sling配置管理器。 查找`Scene7ActivationJobConsumer Component`的配置或创建新配置)。 选中&#x200B;**[!UICONTROL Dynamic Media发布后复制元数据]**&#x200B;复选框，然后选择&#x200B;**[!UICONTROL 保存]**。
+     * **[!UICONTROL 激活时]**&#x200B;意味着必须先明确发布资产，然后才能提供URL/嵌入链接。<br><!-- CQDOC-17478, Added March 9, 2021-->从Experience Manager 6.5.8开始，Experience Manager发布实例仅在&#x200B;**[!UICONTROL 激活时]**&#x200B;发布模式下反映准确的Dynamic Media元数据值，如`dam:scene7Domain`和`dam:scene7FileStatus`。 转到Sling配置管理器。 查找`Scene7ActivationJobConsumer Component`的配置或创建新配置)。 Select复选框&#x200B;**[!UICONTROL 在Dynamic Media发布后复制元数据]**，然后选择&#x200B;**[!UICONTROL 保存]**。
 
        ![在Dynamic Media发布后复制元数据复选框](assets-dm/replicate-metadata-setting.png)
 
@@ -154,12 +154,12 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
    * **[!UICONTROL 安全预览服务器]** — 允许您指定安全呈现版本预览服务器的URL路径。 也就是说，在生成演绎版之后，Experience Manager可以安全地访问和预览远程Dynamic Media演绎版（不会将二进制文件发送回Experience Manager实例）。
      除非您有特殊安排使用您自己公司的服务器或特殊服务器，否则Adobe建议您保留指定的此设置。
 
-   * **[!UICONTROL 同步所有内容]** - <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->默认选定。 如果要有选择地包含或排除同步到Dynamic Media的资产，请取消选择此选项。 取消选择此选项可以从以下两种Dynamic Media同步模式中进行选择：
+   * **[!UICONTROL 同步所有内容]** - <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->默认选定。 如果要选择性地在同步到Dynamic Media时包含或排除资产，请取消选择此选项。 取消选择此选项可从以下两种Dynamic Media同步模式中进行选择：
 
    * **[!UICONTROL Dynamic Media同步模式]**
-     * **[!UICONTROL 默认启用]** — 除非您特别将文件夹标记为排除，否则默认情况下该配置将应用于所有文件夹。<!-- you can then deselect the folders that you do not want the configuration applied to.-->
+     * **[!UICONTROL 默认启用]** — 默认情况下，系统会将配置应用于所有文件夹，除非您专门将文件夹标记为排除。<!-- you can then deselect the folders that you do not want the configuration applied to.-->
      * **[!UICONTROL 默认情况下已禁用]** — 在您明确将选定文件夹标记为同步到Dynamic Media之前，该配置不会应用于任何文件夹。
-       要将选定的文件夹标记为同步到Dynamic Media，请选择一个资产文件夹，然后在工具栏上选择&#x200B;**[!UICONTROL 属性]**。 在&#x200B;**[!UICONTROL 详细信息]**&#x200B;选项卡的&#x200B;**[!UICONTROL Dynamic Media同步模式]**&#x200B;下拉列表中选择以下三个选项。 完成后，选择&#x200B;**[!UICONTROL 保存]**。 *请记住：如果您选择了更早的&#x200B;**[!UICONTROL 同步所有内容]**，则这三个选项将不可用。* 另请参阅[在Dynamic Media中使用文件夹级别的选择性发布](/help/assets/selective-publishing.md)。
+       要将选定的文件夹标记为同步到Dynamic Media，请选择一个资产文件夹，然后在工具栏上选择**[!UICONTROL 属性]**。 在&#x200B;**[!UICONTROL 详细信息]**&#x200B;选项卡的&#x200B;**[!UICONTROL Dynamic Media同步模式]**&#x200B;下拉列表中选择以下三个选项。 完成后，选择&#x200B;**[!UICONTROL 保存]**。 *请记住：如果您选择了更早的&#x200B;**[!UICONTROL 同步所有内容]**，则这三个选项将不可用。* 另请参阅[在Dynamic Media中使用文件夹级别的选择性发布](/help/assets/selective-publishing.md)。
        * **[!UICONTROL 已继承]** — 文件夹中没有显式同步值；相反，该文件夹会从其上级文件夹之一或云配置中的默认模式继承同步值。 继承的详细状态通过工具提示显示。
        * **[!UICONTROL 为子文件夹启用]** — 包含此子树中的所有内容，以便同步到Dynamic Media。 文件夹特定的设置会覆盖云配置中的默认模式。
        * **[!UICONTROL 已对子文件夹禁用]** — 排除此子树中的所有内容，禁止同步到Dynamic Media。
@@ -171,9 +171,9 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
    >激活资产后，所有更新都会立即实时发布到S7交付。
 
 1. 选择&#x200B;**[!UICONTROL 保存]**。
-1. 为了在发布Dynamic Media内容之前安全地预览该内容，Experience Manager Author使用基于令牌的验证，因此默认情况下Experience Manager Author会预览Dynamic Media内容。 但是，您可以“允许列表”更多IP，以便让用户可以安全地预览内容。 要在Experience Manager中设置此操作，请参阅[为图像服务器配置Dynamic Media发布设置 — 安全选项卡](/help/assets/dm-publish-settings.md#security-tab)。
+1. 为了在发布Dynamic Media内容之前安全地预览该内容，Experience Manager Author使用基于令牌的验证；因此，默认情况下，Experience Manager Author会预览Dynamic Media内容。 但是，您可以“允许列表”更多IP，以便让用户可以安全地预览内容。 要在Experience Manager中设置此操作，请参阅[为图像服务器配置Dynamic Media发布设置 — 安全选项卡](/help/assets/dm-publish-settings.md#security-tab)。
 
-如果要进一步自定义配置，例如启用ACL（访问控制列表）权限，您可以选择在Dynamic Media - Scene7模式下[（可选）配置高级设置](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)下完成任何任务。
+要自定义配置，如启用ACL权限，请在Dynamic Media - Scene7模式下完成[（可选）配置高级设置](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)下的任务。
 
 <!--
 1. To securely preview Dynamic Media content before it gets published, Experience Manager uses token-based validation and hence Experience Manager Author previews Dynamic Media content by default. However, you can *allowlist* more IPs to provide users access to securely preview content. To set up this action in Experience Manager, see [Configure Dynamic Media Publish Setup for Image Server - Security tab](/help/assets/dm-publish-settings.md#security-tab).     * In Experience Manager Author mode, select the Experience Manager logo to access the global navigation console.
@@ -187,7 +187,7 @@ java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=5
 
 您现在已完成基本配置；可以开始使用Dynamic Media - Scene7模式。
 
-### 将密码更改为Dynamic Media {#change-dm-password}
+### 更改Dynamic Media的密码 {#change-dm-password}
 
 Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
@@ -198,11 +198,11 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 * 数字
 * 特殊字符： `# $ & . - _ : { }`
 
-如有必要，可以通过选择密码眼睛图标显示密码来检查已键入或重新键入的密码的拼写。 再次选择图标可隐藏密码。
+如有必要，可以通过选择密码图标显示密码来检查已键入或重新键入的密码的拼写。 再次Select图标以隐藏密码。
 
 当您在&#x200B;**[!UICONTROL 编辑Dynamic Media配置]**&#x200B;页面的右上角选择&#x200B;**[!UICONTROL 保存]**&#x200B;时，将保存更改的密码。
 
-**要更改Dynamic Media的密码：**
+**更改Dynamic Media的密码：**
 
 1. 在Experience Manager创作模式下，选择Experience Manager徽标以访问全局导航控制台。
 1. 在控制台左侧，选择“工具”图标，然后转到&#x200B;**[!UICONTROL 云服务] > [!UICONTROL Dynamic Media配置]**。
@@ -228,9 +228,9 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
 * [（可选）设置和配置Dynamic Media - Scene7模式设置](#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)
 
-* [（可选）调整Dynamic Media - Scene7模式的性能](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
+* [（可选）优化Dynamic Media - Scene7模式的性能](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
 
-* [（可选）筛选要复制的资产](#optional-filtering-assets-for-replication)
+* [（可选）筛选Assets以进行复制](#optional-filtering-assets-for-replication)
 
 ### （可选）在Dynamic Media - Scene7模式下启用访问控制列表权限 {#optional-enable-acl}
 
@@ -246,7 +246,7 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. 在页面上，滚动到名称&#x200B;*Adobe CQ Scene7 PlatformServer*。
+1. 在页面上，向下滚动到名称&#x200B;*Adobe CQ Scene7 PlatformServer*。
 
 1. 在名称的右侧，选择铅笔图标（**[!UICONTROL 编辑配置值]**）。
 
@@ -265,8 +265,8 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
 如果您打算使用此功能，请注意以下先决条件和要点：
 
-* 您必须以Dynamic Media - Scene7模式运行Experience Manager 6.5 LTS。
-* 仅&#x200B;[*Managed Services*](https://business.adobe.com/cn/products/experience-manager/managed-services.html)客户支持此大型上传功能。
+* 在Dynamic Media - Scene7模式下运行Experience Manager 6.5 LTS。
+* 仅&#x200B;[*Managed Services*](https://business.adobe.com/products/experience-manager/managed-services.html)客户支持此大型上传功能。
 * 确保您的Experience Manager实例配置了Amazon S3或Microsoft® Azure Blob存储。
 
   >[!NOTE]
@@ -278,7 +278,7 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
   要启用直接二进制访问下载，请在数据存储配置中设置属性`presignedHttpDownloadURIExpirySeconds > 0`。 该值应足够长，以便下载更大的二进制文件，并可能重试。
 
 * 不会上传大于15 GB的Assets。 （大小限制在下面的步骤8中设置。）
-* 在文件夹上触发&#x200B;**[!UICONTROL Dynamic Media重新处理]**&#x200B;资源工作流时，它会重新处理已与Dynamic Media公司同步的任何大型资源。 但是，如果文件夹中尚未同步任何大型资产，则不会上传该资产。 因此，要同步Dynamic Media中的现有大型资产，您可以对单个资产运行&#x200B;**[!UICONTROL Dynamic Media重新处理]**&#x200B;资产工作流。
+* 在文件夹上触发&#x200B;**[!UICONTROL Dynamic Media重新处理]** Assets工作流时，它会重新处理已与Dynamic Media公司同步的任何大型资源。 但是，如果文件夹中尚未同步任何大型资产，则不会上传资产。 因此，要同步Dynamic Media中现有的大型资源，您可以对单个资源运行&#x200B;**[!UICONTROL Dynamic Media重新处理]** Assets工作流。
 
 **要配置Dynamic Media - Scene7模式以上载大于2 GB的资产，请执行以下操作：**
 
@@ -317,7 +317,7 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
 1. 在CRXDE Lite窗口的左上角附近，选择&#x200B;**[!UICONTROL 全部保存]**。
 
-   *现在，通过执行以下操作来设置Adobe Granite工作流外部进程作业处理程序的超时：*
+   *通过执行以下操作设置Adobe Granite工作流外部进程作业处理程序的超时：*
 
 1. 在Experience Manager中，选择Experience Manager徽标以访问全局导航控制台。
 1. 执行以下任一操作：
@@ -334,7 +334,7 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
 1. 在对话框的右下角，选择&#x200B;**[!UICONTROL 保存]**。
 
-   *现在，通过执行以下操作来设置Scene7直接二进制上传过程步骤的超时：*
+   *通过执行以下操作设置Scene7直接二进制上传过程步骤的超时：*
 
 1. 在Experience Manager中，选择Experience Manager徽标以访问全局导航控制台。
 1. 导航到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 工作流]** > **[!UICONTROL 模型]**。
@@ -342,8 +342,8 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 1. 在工具栏上，选择&#x200B;**[!UICONTROL 编辑]**。
 1. 在工作流页面上，双击&#x200B;**[!UICONTROL Scene7直接二进制上传]**&#x200B;流程步骤。
 1. 在&#x200B;**[!UICONTROL 步骤属性]**&#x200B;对话框的&#x200B;**[!UICONTROL 常用]**&#x200B;选项卡的&#x200B;**[!UICONTROL 高级设置]**&#x200B;标题下的&#x200B;**[!UICONTROL 超时]**&#x200B;字段中，输入`18000`秒（5小时）的值。 默认值为`3600`秒（1小时）。
-1. 选择&#x200B;**[!UICONTROL 确定]**。
-1. 选择&#x200B;**[!UICONTROL 同步]**。
+1. Select **[!UICONTROL 确定]**。
+1. Select **[!UICONTROL 同步]**。
 1. 对&#x200B;**[!UICONTROL DAM更新资产]**&#x200B;工作流模型和&#x200B;**[!UICONTROL Dynamic Media重新处理]**&#x200B;工作流模型重复步骤14-21。
 
 ### （可选）设置和配置Dynamic Media - Scene7模式设置 {#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings}
@@ -381,7 +381,7 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
 #### 编辑所支持格式的MIME类型 {#editing-mime-types-for-supported-formats}
 
-您可以定义Dynamic Media处理的资源类型，并自定义高级资源处理参数。 例如，您可以指定资产处理参数，以执行以下操作：
+您可以定义Dynamic Media处理的资产类型，并自定义高级资产处理参数。 例如，您可以指定资产处理参数，以执行以下操作：
 
 * 将Adobe PDF转换为eCatalog资源。
 * 将Adobe Photoshop文档(.PSD)转换为横幅模板资源以进行个性化。
@@ -415,7 +415,7 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
 #### 为不支持的格式添加MIME类型 {#adding-mime-types-for-unsupported-formats}
 
-您可以为Experience Manager Assets中不支持的格式添加自定义MIME类型。 通过将MIME类型移动到`image_`之前，确保Experience Manager不会删除您在CRXDE Lite中添加的任何新节点。 另外，请确保将其启用值设置为&#x200B;**[!UICONTROL false]**。
+您可以为Experience Manager Assets中不支持的格式添加自定义MIME类型。 请确保Experience Manager不会通过将MIME类型放置在`image_`之前来删除您在CRXDE Lite中添加的任何新节点。 另外，请确保将其启用值设置为&#x200B;**[!UICONTROL false]**。
 
 **为不受支持的格式添加MIME类型：**
 
@@ -427,7 +427,7 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. 在页面上，向下滚动到名称 *Adobe CQ Scene7 Asset MIME 类型服务*，如下面的屏幕截图所示。 在名称的右侧，选择&#x200B;**[!UICONTROL 编辑配置值]** （铅笔图标）。
+1. 在页面上，向下滚动到名称&#x200B;*Adobe CQ Scene7 Asset MIME类型服务*，如下面的屏幕快照所示。 在名称的右侧，选择&#x200B;**[!UICONTROL 编辑配置值]** （铅笔图标）。
 
    ![2019-08-02_16-44-56](assets/2019-08-02_16-44-56.png)
 
@@ -435,7 +435,7 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
    ![2019-08-02_16-27-27](assets/2019-08-02_16-27-27.png)
 
-1. 在刚刚添加的空文本字段中键入`DWG=image/vnd.dwg`。
+1. 在您添加的文本字段中键入`DWG=image/vnd.dwg`。
 
    示例`DWG=image/vnd.dwg`仅用于演示目的。 您在此处添加的MIME类型可以是任何其他不受支持的格式。
 
@@ -454,11 +454,11 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
    `conf/global/settings/cloudconfigs/dmscene7/jcr:content/mimeTypes`
 
-1. 将mime类型`image_vnd.dwg`拖放到树中`image_`的正上方，如下面的屏幕快照所示。
+1. 将mime类型`image_vnd.dwg`拖放到屏幕快照中所示树中的`image_`上方。
 
    ![crxdelite_cqdoc-14627](assets/crxdelite_cqdoc-14627.png)
 
-1. 保持mime类型`image_vnd.dwg`仍被选中，在&#x200B;**[!UICONTROL 属性]**&#x200B;选项卡的&#x200B;**[!UICONTROL 已启用]**&#x200B;行中&#x200B;**[!UICONTROL 值]**&#x200B;列标题下，双击该值以打开&#x200B;**[!UICONTROL 值]**&#x200B;下拉列表。
+1. 在MIME类型`image_vnd.dwg`仍被选定的情况下，在&#x200B;**[!UICONTROL 属性]**&#x200B;选项卡的&#x200B;**[!UICONTROL 值]**&#x200B;列标题下的&#x200B;**[!UICONTROL 已启用]**&#x200B;行中，双击该值以打开&#x200B;**[!UICONTROL 值]**&#x200B;下拉列表。
 1. 在字段中键入`false`（或从下拉列表中选择&#x200B;**[!UICONTROL false]**）。
 
    ![2019-08-02_16-60-30](assets/2019-08-02_16-60-30.png)
@@ -467,32 +467,32 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 
 #### 创建批次集预设以自动生成图像集和旋转集 {#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets}
 
-在将资产上传到Dynamic Media时，使用批次集预设可自动创建图像集或旋转集。
+要在将资产上传到Dynamic Media时自动创建图像集或旋转集，请使用批次集预设。
 
-首先，定义资产在一个集中的分组方式的命名约定。 然后，创建一个批次集预设，它是一个唯一命名的、自包含的指令集。 它必须定义如何使用与预设方法中定义的命名惯例匹配的图像来构建集合。
+首先，定义资产在一个集中的分组方式的命名约定。 然后，创建一个批次集预设，它是一个唯一命名的、独立的指令集。 它必须定义如何使用与预设方法中定义的命名惯例匹配的图像来构建集合。
 
 上传文件时，Dynamic Media会自动创建一个集合，其中包含与活动预设中定义的命名约定相匹配的所有文件。
 
 ##### 配置默认命名
 
-创建用于任何批次集预设方法的默认命名约定。 在批次集预设定义中选择的默认命名惯例可能是您的公司批量生成集所需的所有条件。 将创建批次集预设，以使用您定义的默认命名约定。 如果存在公司定义的默认命名例外情况，则可以为特定内容集创建所需数量的具有替代、自定义命名惯例的批次集预设。
+创建用于任何批次集预设方法的默认命名约定。 在批次集预设定义中选择的默认命名惯例足以让您的公司批量生成集。 将创建批次集预设，以使用您定义的默认命名约定。 当自定义命名惯例与公司定义的默认惯例不同时，根据需要创建任意数量的批次集预设。
 
-虽然设置默认命名惯例并非使用批次集预设功能所必需的，但最佳实践建议您使用默认命名惯例。 它可让您定义要分组到集合中的命名约定的多个元素，以便简化批次集的创建。
+虽然设置默认命名惯例不是使用批次集预设功能所必需的，但建议您使用默认命名惯例。 它可让您定义命名惯例的任意多个元素，以便将其分组到一个集合中，从而简化批次集的创建。
 
 作为替代方法，您可以使用没有可用表单字段的&#x200B;**[!UICONTROL 查看代码]**。 在此视图中，您可以完全使用正则表达式来创建命名约定定义。
 
-两个元素可用于定义：“匹配”和“基本名称”。 这些字段允许您定义命名约定的所有元素，并标识用于命名包含这些元素的集的约定的部分。 公司的单个命名惯例通常对这些元素中的每一个使用一行或多行定义。 您可以为唯一定义使用尽可能多的行，并将它们分组为不同的元素，例如用于主图像、颜色元素、替代视图元素和样本元素。
+两个元素可用于定义：“匹配”和“基本名称”。 这些字段允许您定义命名约定的所有元素。 它们还标识用于命名包含它们的集的惯例部分。 公司的单个命名惯例通常对这些元素中的每一个使用一行或多行定义。 根据需要使用任意数量的线将定义分组为元素，如“主图像”、“颜色”、“替代视图”或“色板”。
 
 **要配置默认命名：**
 
-1. 打开[Dynamic Media Classic桌面应用程序](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=zh-Hans#getting-started)，然后登录到您的帐户。
+1. 打开[Dynamic Media Classic桌面应用程序](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started)，然后登录到您的帐户。
 
-   配置时，Adobe已提供您的凭据和登录详细信息。 如果您没有此信息，请联系Adobe客户支持。
+   Adobe在配置时提供了您的凭据和登录详细信息。 如果您没有此信息，请联系Adobe客户支持。
 
 1. 在靠近页面顶部的导航栏上，导航到&#x200B;**[!UICONTROL 设置]** > **[!UICONTROL 应用程序设置]** > **[!UICONTROL 批次集预设]** > **[!UICONTROL 默认命名]**。
 1. 选择&#x200B;**[!UICONTROL 查看表单]**&#x200B;或&#x200B;**[!UICONTROL 查看代码]**，以指定要查看的方式并输入有关每个元素的信息。
 
-   您可以选中&#x200B;**[!UICONTROL 查看代码]**&#x200B;复选框来查看与表单选择一起生成的正则表达式值。 如果表单视图出于任何原因限制了您，则可以输入或更改这些值来帮助定义命名约定的元素。 如果无法在表单视图中解析您的值，则表单字段将变为非活动状态。
+   您可以选中&#x200B;**[!UICONTROL 查看代码]**&#x200B;复选框来查看与表单选择一起生成的正则表达式值。 如果表单视图出于任何原因限制了您，则可以输入或更改这些值来帮助定义命名惯例的元素。 如果无法在表单视图中解析您的值，则表单字段将变为非活动状态。
 
    >[!NOTE]
    >
@@ -501,27 +501,27 @@ Dynamic Media中的密码过期时间设置为自当前系统日期起100年。
 1. 根据需要展开每个元素，然后输入要使用的命名约定。
 1. 根据需要，执行以下任一操作：
 
-   * 选择&#x200B;**[!UICONTROL 添加]**&#x200B;为元素添加其他命名约定。
-   * 选择&#x200B;**[!UICONTROL 删除]**&#x200B;以删除元素的命名约定。
+   * Select **[!UICONTROL 添加]**&#x200B;为元素添加其他命名约定。
+   * Select **[!UICONTROL 删除]**&#x200B;以删除元素的命名约定。
 
 1. 执行下列操作之一：
 
-   * 选择&#x200B;**[!UICONTROL 另存为]**&#x200B;并键入预设的名称。
-   * 如果要编辑现有预设，请选择&#x200B;**[!UICONTROL 保存]**。
+   * Select **[!UICONTROL 另存为]**&#x200B;并键入预设的名称。
+   * 如果您正在编辑现有预设，则Select **[!UICONTROL 保存]**。
 
 ##### 创建批次集预设
 
 Dynamic Media使用批次集预设将资产组织到图像集（替代图像、颜色选项、360旋转）中以在查看器中显示。 批次集预设会自动与Dynamic Media中的资产上传流程一起运行。
 
-您可以创建、编辑和管理批次集预设。 有两种形式的批次集预设定义：一种是可供设置的默认命名约定，另一种是动态创建的自定义命名约定。
+您可以创建、编辑和管理批次集预设。 有两种形式的批次集预设定义：一种是可用于设置的默认命名约定，另一种是动态创建的自定义命名约定。
 
 您可以使用表单字段方法定义批次集预设，也可以使用代码方法定义批次集预设，该方法允许您使用正则表达式。 与默认命名中一样，您可以在表单视图中定义的同时选择查看代码，并使用正则表达式来构建定义。 或者，也可以取消选中任一视图，以独占使用其中一个。
 
 **创建批次集预设：**
 
-1. 打开[Dynamic Media Classic桌面应用程序](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=zh-Hans#getting-started)，然后登录到您的帐户。
+1. 打开[Dynamic Media Classic桌面应用程序](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started)，然后登录到您的帐户。
 
-   配置时，Adobe已提供您的凭据和登录详细信息。 如果您没有此信息，请联系Adobe客户支持。
+   Adobe在配置时提供了您的凭据和登录详细信息。 如果您没有此信息，请联系Adobe客户支持。
 
 1. 在靠近页面顶部的导航栏上，导航到&#x200B;**[!UICONTROL 设置]** > **[!UICONTROL 应用程序设置]** > **[!UICONTROL 批次集预设]** > **[!UICONTROL 批次集预设]**。
 
@@ -545,13 +545,13 @@ Dynamic Media使用批次集预设将资产组织到图像集（替代图像、�
    如果定义大量集，请将集与包含资产本身的文件夹分开。 例如，创建一个“图像集”文件夹，并将生成的集放在此处。
 
 1. 在详细信息面板中，选择&#x200B;**[!UICONTROL 保存]**。
-1. 选择新预设名称旁边的&#x200B;**[!UICONTROL 活动]**。
+1. 新预设名称旁边的Select **[!UICONTROL 活动]**。
 
    激活预设可确保在您将资产上传到Dynamic Media时，会应用批次集预设以生成该集。
 
 ##### 创建批次集预设以自动生成2D旋转集
 
-您可以使用批次集类型&#x200B;**[!UICONTROL 多轴旋转集]**&#x200B;创建方法以自动生成2D旋转集。 图像分组使用Row和Column正则表达式，以使图像资产在多维数组中的相应位置正确对齐。 多轴旋转集中没有最小或最大行数或列数。
+您可以使用批次集类型&#x200B;**[!UICONTROL 多轴旋转集]**&#x200B;创建方法以自动生成2D旋转集。 图像分组使用Row和Column正则表达式来对齐多维数组中的图像资产。 多轴旋转集中没有最小或最大行数或列数。
 
 例如，假设您要创建一个名为`spin-2dspin`的多轴旋转集。 您有一组旋转集图像，其中包含3行，每行12个图像。 这些图像的命名如下：
 
@@ -571,13 +571,13 @@ spin-01-01
 
 旋转集的共享资产名称部分的分组将添加到&#x200B;**[!UICONTROL 匹配]**&#x200B;字段（高亮显示）。 资产名称中包含行和列的变量部分将分别添加到 **[!UICONTROL 行]** 和 **[!UICONTROL 列字段]** 。
 
-上传和发布旋转集后，您可以激活&#x200B;**[!UICONTROL 上传作业选项]**&#x200B;对话框中&#x200B;**[!UICONTROL 批集预设]**&#x200B;下方 2D 旋转集方法的名称。
+上传和发布旋转集后，在&#x200B;**[!UICONTROL 上传作业选项]**&#x200B;对话框中激活&#x200B;**[!UICONTROL 批次集预设]**&#x200B;下列出的2D旋转集方法的名称。
 
 **为自动生成2D旋转集创建批次集预设：**
 
-1. 打开[Dynamic Media Classic桌面应用程序](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=zh-Hans#getting-started)，然后登录到您的帐户。
+1. 打开[Dynamic Media Classic桌面应用程序](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started)，然后登录到您的帐户。
 
-   配置时，Adobe已提供您的凭据和登录详细信息。 如果您没有此信息，请联系Adobe客户支持。
+   Adobe在配置时提供了您的凭据和登录详细信息。 如果您没有此信息，请联系Adobe客户支持。
 
 1. 在靠近页面顶部的导航栏上，导航到&#x200B;**[!UICONTROL 设置]** > **[!UICONTROL 应用程序设置]** > **[!UICONTROL 批次集预设]** > **[!UICONTROL 批次集预设]**。
 
@@ -627,13 +627,13 @@ spin-01-01
    如果定义大量集，请将集与包含资产本身的文件夹分开。 例如，创建旋转集文件夹以将生成的旋转集放在此处。
 
 1. 在详细信息面板中，选择&#x200B;**[!UICONTROL 保存]**。
-1. 选择新预设名称旁边的&#x200B;**[!UICONTROL 活动]**。
+1. 新预设名称旁边的Select **[!UICONTROL 活动]**。
 
    激活预设可确保在您将资产上传到Dynamic Media时，会应用批次集预设以生成该集。
 
-### （可选）调整Dynamic Media - Scene7模式的性能 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
+### （可选）优化Dynamic Media - Scene7模式的性能 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
 
-为了保持Dynamic Media - Scene7模式平稳运行，Adobe建议执行以下同步性能/可扩展性微调提示：
+为了保持Dynamic Media - Scene7模式高效运行，Adobe建议执行以下同步性能/可扩展性微调建议：
 
 * 更新预定义的作业参数以处理不同的文件格式。
 * 更新预定义的Granite工作流（视频资产）队列工作线程。
@@ -692,7 +692,7 @@ By default, the maximum number of parallel jobs depends on the number of availab
 
 #### 更新Granite工作流队列 {#updating-the-granite-workflow-queue}
 
-Granite工作流队列用于非临时工作流。 在Dynamic Media中，它以前使用&#x200B;**[!UICONTROL Dynamic Media编码视频]**&#x200B;工作流处理视频。
+Granite工作流队列用于非临时工作流。 在Dynamic Media中，用于通过&#x200B;**[!UICONTROL Dynamic Media编码视频]**&#x200B;工作流处理视频。
 
 **要更新Granite工作流队列：**
 
@@ -712,7 +712,7 @@ Granite工作流队列用于非临时工作流。 在Dynamic Media中，它以�
 
 #### 更新Dynamic Media Classic上传连接 {#updating-the-scene-upload-connection}
 
-Scene7上传连接设置将Experience Manager资源同步到Dynamic Media Classic服务器。
+Scene7上传连接设置将Experience Manager Assets同步到Dynamic Media Classic服务器。
 
 **要更新Dynamic Media Classic上载连接：**
 
@@ -721,7 +721,7 @@ Scene7上传连接设置将Experience Manager资源同步到Dynamic Media Classi
 
    **[!UICONTROL 连接数]**&#x200B;设置可控制Experience Manager允许到Dynamic Media上载的最大HTTP连接数；通常，预定义值10个连接就足够了。
 
-   **[!UICONTROL 活动作业超时]**&#x200B;设置确定在投放服务器中发布已上传Dynamic Media资源的等待时间。 此值默认为2100秒（35分钟）。
+   **[!UICONTROL 活动作业超时]**&#x200B;设置确定在投放服务器上发布已上传Dynamic Media Assets的等待时间。 此值默认为2100秒（35分钟）。
 
    对于大多数用例，设置2100就足够了。
 
@@ -729,11 +729,11 @@ Scene7上传连接设置将Experience Manager资源同步到Dynamic Media Classi
 
 1. 选择&#x200B;**[!UICONTROL 保存]**。
 
-### （可选）筛选要复制的资产 {#optional-filtering-assets-for-replication}
+### （可选）筛选Assets以进行复制 {#optional-filtering-assets-for-replication}
 
 在非Dynamic Media部署中，您将&#x200B;*所有*&#x200B;资源（图像和视频）从Experience Manager创作环境复制到Experience Manager发布节点。 此工作流是必要的，因为Experience Manager发布服务器也交付资产。
 
-但是，在Dynamic Media部署中，由于资产是通过Cloud Service交付的，因此无需将这些相同的资产复制到Experience Manager发布节点。 这种“混合发布”工作流可以避免复制资产所需的额外存储成本和较长的处理时间。 Experience Manager发布节点将继续提供其他内容，例如站点页面。
+但是，在Dynamic Media部署中，由于Cloud Service提供了资源，因此无需将这些相同的资源复制到Experience Manager发布节点。 这种“混合发布”工作流可减少复制资产所需的额外存储成本和较长的处理时间。 Experience Manager发布节点将继续提供其他内容，例如站点页面。
 
 这些筛选器提供了一种方法，让您&#x200B;*排除*&#x200B;个资源，以免将其复制到Experience Manager发布节点。
 
@@ -769,7 +769,7 @@ Scene7上传连接设置将Experience Manager资源同步到Dynamic Media Classi
 
    若要将此筛选器应用于所有图像，而不管其格式如何，请将该值设置为`image/*`，其中`*`是应用于任何格式的所有图像的正则表达式。
 
-   要使筛选器仅应用于JPEG类型的图像，请输入值`image/jpeg`。
+   要使筛选器仅应用于JPEG图像，请输入值`image/jpeg`。
 
 1. 定义要在复制中包含或排除的演绎版。
 
@@ -787,4 +787,4 @@ Scene7上传连接设置将Experience Manager资源同步到Dynamic Media Classi
 
    ![chlimage_1-4](assets/chlimage_1-4.png)
 
-   如果您只想复制原始文件，则可以输入`+original`。
+   如果只想复制原始文件，请输入`+original`。
