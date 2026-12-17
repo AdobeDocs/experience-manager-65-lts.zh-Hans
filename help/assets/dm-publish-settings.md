@@ -23,28 +23,28 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: fd86c6733840de58b5a69d6aa612bb4dc9f3d0af
+source-git-commit: 8f60367d2f7650f348733cf31f25add7e39a6362
 workflow-type: tm+mt
-source-wordcount: '3748'
+source-wordcount: '3727'
 ht-degree: 0%
 ---
 # 为图像服务器配置Dynamic Media发布设置
 
-只有在满足以下条件时，才能配置Dynamic Media发布设置选项：
+仅当满足以下条件时，Dynamic Media发布设置选项才可用：
 
 * 您正在以Scene7模式运行Dynamic Media。 请参阅[在Scene7模式下启用Dynamic Media](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)。
-* 您在Adobe Experience Manager中具有&#x200B;*现有* **[!UICONTROL Dynamic Media配置]** （在&#x200B;**[!UICONTROL 云服务]**&#x200B;中）。 请参阅[在云服务中创建Dynamic Media配置](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)。
-* 您是具有管理员权限的Experience Manager系统管理员。
+* 您在&#x200B;**[!UICONTROL Cloud Services]**&#x200B;中拥有&#x200B;*现有* **[!UICONTROL Dynamic Media配置]** for Adobe Experience Manager。 请参阅[在云服务中创建Dynamic Media配置](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)。
+* 您是具有管理权限的Experience Manager系统管理员。
 
-经验丰富的网站开发人员和程序员可使用Dynamic Media发布设置。 Adobe Dynamic Media建议更改发布设置的用户熟悉Adobe Dynamic Media、HTTP协议标准和约定以及基本成像技术。
+网站开发人员和编程专业人员将使用Dynamic Media发布设置。 Adobe Dynamic Media建议更改发布设置的用户熟悉Adobe Dynamic Media、HTTP协议标准和约定以及基本成像技术。
 
 “Dynamic Media发布设置”页面建立了默认设置，用于确定如何将资源从Adobe Dynamic Media服务器传递到网站或应用程序。 如果未指定设置，则Adobe Dynamic Media服务器将根据“Dynamic Media发布设置”页面上配置的默认设置交付资源。
 
-另请参阅[可选 — Dynamic Media - Scene7模式设置的设置和配置](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)，了解更多可选配置任务。
+另请参阅[可选 — Dynamic Media - Scene7模式设置的设置和配置](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)以了解其他配置任务。
 
 >[!NOTE]
 >
->在Adobe Experience Manager上从Dynamic Media Classic升级到Dynamic Media？ Dynamic Media中的[常规设置](/help/assets/dm-general-settings.md)页面和发布设置页面已预填充从您的Dynamic Media Classic帐户中获取的值。 例外情况是“常规设置”页面的&#x200B;**[!UICONTROL 默认上载选项]**&#x200B;区域下列出的所有值。 这些值已在Experience Manager中。 因此，您通过Experience Manager用户界面在&#x200B;**[!UICONTROL 默认上传选项]**&#x200B;下对五个选项卡中的任何选项卡所做的任何更改都会反映在Dynamic Media中，而不是Dynamic Media Classic中。 在Experience Manager上的Dynamic Media Classic和Dynamic Media之间会维护[常规设置](/help/assets/dm-general-settings.md)页面和发布设置页面中的所有其他设置和值。
+>在Adobe Experience Manager上从Dynamic Media Classic升级到Dynamic Media？ Dynamic Media中的[常规设置](/help/assets/dm-general-settings.md)页面和发布设置页面已预填充从您的Dynamic Media Classic帐户中获取的值。 例外情况是“常规设置”页面的&#x200B;**[!UICONTROL 默认上载选项]**&#x200B;区域下列出的所有值。 这些值已在Experience Manager中。 您在&#x200B;**[!UICONTROL 默认上传选项]**&#x200B;下对五个Experience Manager选项卡所做的更改反映在Dynamic Media中，而不是Dynamic Media Classic中。 在Experience Manager上的Dynamic Media Classic和Dynamic Media之间会维护[常规设置](/help/assets/dm-general-settings.md)页面和发布设置页面中的所有其他设置和值。
 
 **要配置Dynamic Media发布设置图像服务器：**
 
@@ -78,7 +78,7 @@ ht-degree: 0%
 
 将&#x200B;*测试图像服务*&#x200B;设置为发布上下文时，您可以设置以下安全设置：
 
-**[!UICONTROL 客户端地址]** — 允许您指定一个或多个地址或IP地址范围。 指定后，将拒绝从未列出的IP地址上的客户端发出的对此图像目录的请求。 此规则同时适用于交付图像和渲染的图像。
+**[!UICONTROL 客户端地址]** — 允许您指定一个或多个地址或IP地址范围。 指定后，从位于未列出的IP地址的客户端发出的对此图像目录的请求将被拒绝。 此规则同时适用于交付图像和渲染的图像。
 
 ![安全选项卡&#x200B;](/help/assets/assets-dm/dm-ipallowlist.png)<br>*显示IP“允许”字段的安全选项卡。*
 
@@ -158,7 +158,7 @@ ht-degree: 0%
 
 ## 在公开资产之前测试资产 {#test-assets-before-making-public}
 
-Secure Testing可帮助您定义安全的测试环境，并根据一组可配置的IP地址和范围构建强大的企业对企业解决方案。 此功能可让您将Adobe Dynamic Media部署与内容管理和业务系统的架构相匹配。
+Secure Testing可帮助您定义安全的测试环境，并根据一组可配置的IP地址和范围构建稳定的企业到企业解决方案。 此功能可让您将Adobe Dynamic Media部署与内容管理和业务系统的架构相匹配。
 
 通过Secure Testing，您可以预览包含未发布内容的网站暂存版本。
 
@@ -166,7 +166,7 @@ Secure Testing可帮助您定义安全的测试环境，并根据一组可配置
 
 * 在公开启动之前预览网站（测试网站）。
 * 提供需要受限访问的资产，如在B2B Web应用程序中显示价格的eCatalog。
-* 使用防火墙后的资产作为产品信息管理系统、客户服务应用程序、培训站点等的一部分。
+* 将防火墙后的资产用作产品信息管理系统、客户服务应用程序、培训站点或类似系统的一部分。
 
 >[!NOTE]
 >
@@ -174,7 +174,7 @@ Secure Testing可帮助您定义安全的测试环境，并根据一组可配置
 
 ### Secure测试的工作原理 {#how-test-assets-works}
 
-大多数公司都在防火墙后运行互联网。 可以通过特定路由访问Internet，通常通过有限的公共IP地址范围进行访问。
+大多数公司都使用防火墙保护其Internet网络。 可以通过特定路由访问Internet，通常通过有限的公共IP地址范围进行访问。
 
 通过公司网络，您可以使用[https://www.whatismyip.com](https://www.whatismyip.com/)之类的网站确定公共IP地址，或者向公司IT组织请求此信息。
 
@@ -193,7 +193,7 @@ Secure Testing可帮助您定义安全的测试环境，并根据一组可配置
 * 图像。
 * 晕影（渲染服务器请求）。
 * 客户必须明确请求渲染服务器支持（可用）。
-* 集，包括图像集、eCatalog、渲染集和媒体集。
+* 集，包括图像、eCatalog、渲染和媒体集。
 * 标准Adobe Dynamic Media富媒体查看器。
 * Adobe Dynamic Media OnDemand JSP页。
 * 静态内容，如PDF文件和逐步提供的视频。
@@ -209,7 +209,7 @@ Secure Testing可帮助您定义安全的测试环境，并根据一组可配置
 
   >[!IMPORTANT]
   >
-  >从2023年5月1日开始，Dynamic Media中的UGC资产最多可在上传日期起60天内使用。 60天后，将删除资源。
+  >从2023年5月1日开始，Dynamic Media中的UGC Assets在上传日期后60天内仍然可用。 60天后，将删除资源。
 
   >[!NOTE]
   >
@@ -238,7 +238,7 @@ Secure Testing可帮助您定义安全的测试环境，并根据一组可配置
    * 要添加更多IP地址，请重复前三个步骤。
    * 继续下一步骤。
 
-1. 在“图像服务器”页面的右上角，选择&#x200B;**[!UICONTROL 保存]**。
+1. 在图像服务器页面的右上角，选择&#x200B;**[!UICONTROL 保存]**。
 1. 将所需的图像上传到您的Adobe Dynamic Media帐户。
 
 <!--    See [Upload files](uploading-files.md#uploading_files). -->
@@ -269,7 +269,7 @@ Secure Testing可帮助您定义安全的测试环境，并根据一组可配置
 
    确认您网站的公共版本显示了与Adobe Dynamic Media之前相同的已发布资源。
 
-1. 在公司网络外部，验证未发布的资产（即未标记为发布的资产）是否受第三方访问的保护。
+1. 在公司网络外部，验证未发布的资产（即未标记为发布的资产）是否受到第三方访问的保护。
 
    从外部访问您的网络（例如，从您的家庭计算机或通过4G/5G连接），然后验证公共版本的网站是否显示所有已发布的资产，但不显示任何未发布的内容。
 

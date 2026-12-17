@@ -25,14 +25,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '346'
+source-wordcount: '336'
 ht-degree: 4%
 ---
 # 应用Dynamic Media图像预设 {#applying-image-presets}
 
-利用图像预设，资产可以动态交付不同大小、不同格式的图像，或者使用动态生成的其他图像属性交付图像。 可以在导出图像时选择预设。 预设按照管理员指定的规范重新格式化图像。
+利用图像预设，资产可以动态交付不同大小、格式的图像，或结合其他动态生成的图像属性交付。 可以在导出图像时选择预设。 预设根据管理员设置的规范重新格式化图像。
 
 此外，您还可以选择响应式图像预设（在选择后由&#x200B;**[!UICONTROL RESS]**&#x200B;按钮指定）。
 
@@ -40,7 +40,7 @@ ht-degree: 4%
 
 >[!NOTE]
 >
->智能成像可与您现有的图像预设配合使用，并在交付的最后毫秒内使用智能功能，以根据浏览器或网络连接速度进一步减小图像文件大小。 有关详细信息，请参阅[智能成像](imaging-faq.md)。
+>智能成像可与您现有的图像预设配合使用，并在交付期间使用智能功能，以根据浏览器或网络连接速度进一步减小图像文件大小。 有关详细信息，请参阅[智能成像](imaging-faq.md)。
 
 无论您何时预览图像，都可以将图像预设应用于图像。
 
@@ -62,7 +62,7 @@ ht-degree: 4%
 
 1. 执行以下任一操作：
 
-   * 选择动态演绎版，以便预览图像预设。
+   * Select用于预览图像预设的动态演绎版。
    * 要显示弹出窗口，请选择&#x200B;**[!UICONTROL URL]**、**[!UICONTROL 嵌入]**&#x200B;或&#x200B;**[!UICONTROL RESS]**。
 
    >[!NOTE]
