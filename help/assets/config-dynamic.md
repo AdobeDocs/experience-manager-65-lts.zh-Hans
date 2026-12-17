@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 4083c0007e6f07f55a94b61e8605d4fb0af7e166
+source-git-commit: 6da6c9b36f762ca49c9b4da83755baf546562751
 workflow-type: tm+mt
-source-wordcount: '8126'
+source-wordcount: '8018'
 ht-degree: 2%
 ---
 # 配置 Dynamic Media - 混合模式 {#configuring-dynamic-media-hybrid-mode}
@@ -67,7 +67,7 @@ and CQDOC-19792 (removed as per this ticket December 5, 2022)
 
 >[!NOTE]
 >
->如果打算在Scene7运行模式下配置和运行Dynamic Media，请参阅[配置Dynamic Media - Scene7模式](/help/assets/config-dms7.md)。
+>如果要在Scene7运行模式下配置和运行Dynamic Media，请参阅[配置Dynamic Media — Scene7模式](/help/assets/config-dms7.md)。
 >
 >如果要在混合运行模式下配置和运行Dynamic Media，请按照本页上的说明操作。
 
@@ -75,7 +75,7 @@ and CQDOC-19792 (removed as per this ticket December 5, 2022)
 
 >[!NOTE]
 >
->如果您使用针对不同环境（例如一个用于开发、暂存和实时生产的环境）设置的Adobe Experience Manager，请为每个环境配置Dynamic Media云服务。
+>如果您将Adobe Experience Manager用于不同的环境，请为每个环境配置Dynamic Media云服务。
 
 >[!NOTE]
 >
@@ -86,7 +86,7 @@ and CQDOC-19792 (removed as per this ticket December 5, 2022)
 >
 >它们记录在[监视和维护您的Experience Manager实例](/help/sites-deploying/monitoring-and-maintaining.md)中。
 
-混合发布和投放是Adobe Experience Manager中添加的Dynamic Media的核心功能。 混合发布允许您从云而不是Experience Manager发布节点交付Dynamic Media资产，例如图像、集和视频。
+混合发布和投放是Adobe Experience Manager中添加的Dynamic Media的核心功能。 混合发布允许您从云中交付Dynamic Media资产，而不是从Experience Manager发布节点交付。
 
 Experience Manager发布节点将继续提供其他内容，例如Dynamic Media查看器、网站页面和静态内容。
 
@@ -181,18 +181,18 @@ Experience Manager发布节点将继续提供其他内容，例如Dynamic Media�
 
 ## 启用Dynamic Media {#enabling-dynamic-media}
 
-默认情况下已禁用[Dynamic Media](https://business.adobe.com/cn/products/experience-manager/assets/dynamic-media.html)。 要利用Dynamic Media功能，您必须使用`dynamicmedia`运行模式启用Dynamic Media，就像使用`publish`运行模式一样。 在启用之前，请确保查看[技术要求](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)。
+默认情况下，Adobe禁用[Dynamic Media](https://business.adobe.com/cn/products/experience-manager/assets/dynamic-media.html)。 要利用Dynamic Media功能，请像使用`dynamicmedia`运行模式一样启用Dynamic Media，例如`publish`运行模式。 在启用之前，请确保查看[技术要求](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)。
 
 >[!NOTE]
 >
 >通过运行模式启用Dynamic Media将取代Experience Manager 6.1和Experience Manager 6.0中的功能，在这些功能中，您通过将`dynamicMediaEnabled`标志设置为&#x200B;**[!UICONTROL true]**&#x200B;启用了Dynamic Media。 此标记在Experience Manager 6.2及更高版本中没有功能。 此外，您无需重新启动快速入门即可启用Dynamic Media。
 
-通过启用Dynamic Media，Dynamic Media功能在UI中可用，并且每个上传的图像资产都会接收用于快速交付动态图像演绎版的&#x200B;*cqdam.pyramid.tiff*&#x200B;演绎版。 这些PTIFF具有下列显着优势：
+启用Dynamic Media后，Dynamic Media功能在UI中可用，并且每个上传的图像资产都会接收一个&#x200B;*cqdam.pyramid.tiff*&#x200B;呈现版本，该呈现版本用于有效交付动态图像呈现版本。 这些PTIFF具有下列显着优势：
 
-* 仅管理单个主源映像并动态生成无限演绎版的能力，无需任何额外存储。
+* 能够仅管理单个主源映像并自动生成多个演绎版，而无需任何额外的存储。
 * 能够使用交互式可视化图表，例如缩放、平移和旋转。
 
-如果要在Experience Manager中使用Dynamic Media Classic，请不要启用Dynamic Media，除非您使用[特定方案](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)。 除非通过运行模式启用Dynamic Media，否则将禁用Dynamic Media。
+如果要在Experience Manager中使用Dynamic Media Classic，请仅在使用[特定方案](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)时才启用Dynamic Media。 除非通过运行模式启用Dynamic Media，否则将禁用Dynamic Media。
 
 要启用Dynamic Media，必须从命令行或快速启动文件名启用Dynamic Media运行模式。
 
@@ -245,11 +245,11 @@ Experience Manager发布节点将继续提供其他内容，例如Dynamic Media�
 
 >[!NOTE]
 >
->在[Experience Manager Quickstart独立部署](/help/sites-deploying/deploy.md)中，通常无需配置&#x200B;**自域**，因为可以自动配置端口号和上下文路径。 但是，如果所有网络接口都已关闭，则必须配置&#x200B;**自域**。
+>在[Experience Manager Quickstart独立部署](/help/sites-deploying/deploy.md)中，无需配置&#x200B;**自域**，因为端口号和上下文路径都已自动配置。 但是，如果所有网络接口都已关闭，则必须配置&#x200B;**自域**。
 
 ## 禁用Dynamic Media  {#disabling-dynamic-media}
 
-默认情况下，不启用Dynamic Media。 但是，如果您之前启用了Dynamic Media，则可以稍后将其关闭。
+默认情况下，Adobe不启用Dynamic Media。 但是，如果您之前启用了Dynamic Media，则可以稍后将其关闭。
 
 要在启用Dynamic Media后禁用它，请删除`-r dynamicmedia`运行模式标志。
 
@@ -273,14 +273,14 @@ Experience Manager发布节点将继续提供其他内容，例如Dynamic Media�
 
 ## 配置映像复制 {#configuring-image-replication}
 
-Dynamic Media图像投放的工作方式为：从Experience Manager Author发布图像资产（包括视频缩略图），并将其复制到Adobe的按需复制服务（复制服务URL）。 随后，Assets将通过按需图像投放服务（图像服务URL）投放。
+Dynamic Media图像投放的工作方式为：从Experience Manager Author发布图像资产（包括视频缩略图），并将其复制到Adobe的按需复制服务（复制服务URL）。 按需图像投放服务（图像服务URL）投放资产。
 
 执行以下操作：
 
 1. [设置身份验证](#setting-up-authentication)。
 1. [配置复制代理](#configuring-the-replication-agent)。
 
-复制代理会发布Dynamic Media资源（如图像、视频元数据），并将设置为由Adobe托管的图像服务。 默认情况下不启用复制代理。
+复制代理会发布Dynamic Media资源（如图像、视频元数据），并将设置为由Adobe托管的图像服务。 默认情况下，Adobe不启用复制代理。
 
 配置复制代理后，必须[验证并测试它是否已成功设置](#validating-the-replication-agent-for-dynamic-media)。 本节将介绍这些过程。
 
@@ -288,7 +288,7 @@ Dynamic Media图像投放的工作方式为：从Experience Manager Author发布
 >
 >在所有工作流中，创建PTIFF的默认内存限制为3 GB。 例如，您可以处理一个需要3 GB内存的映像，同时暂停其他工作流，或者您可以并行处理10个映像，每个映像需要300 MB内存。
 >
->内存限制是可配置的，并且适合系统资源可用性和正在处理的图像内容的类型。 如果您有许多大型资产，并且系统上具有足够的内存，则可以增加此限制以确保并行处理图像。
+>内存限制是可配置的，并且适合系统资源可用性和正在处理的图像内容的类型。 要确保在您拥有许多大型资源和足够的系统内存时并行处理图像，请增加此限制。
 >
 >需要超过最大内存限制的映像将被拒绝。
 >
@@ -322,15 +322,15 @@ Dynamic Media图像投放的工作方式为：从Experience Manager Author发布
 
 1. 在&#x200B;**[!UICONTROL 编辑Dynamic-media-replication的用户设置]**&#x200B;页面上，展开&#x200B;**从KeyStore文件添加私钥**&#x200B;区域并添加以下内容（查看后面的图像）：
 
-   * 在&#x200B;**[!UICONTROL 新建别名]**&#x200B;字段中，输入要稍后在复制配置中使用的别名的名称。 例如，您可以使用`replication`作为别名。
-   * 选择&#x200B;**[!UICONTROL 密钥存储文件]**。 导航到Adobe提供给您的KeyStore文件，选择该文件，然后选择&#x200B;**[!UICONTROL 打开]**。
+   * 在&#x200B;**[!UICONTROL 新建别名]**&#x200B;字段中，输入要稍后在复制配置中使用的别名的名称。 例如，使用`replication`作为别名。
+   * Select **[!UICONTROL 密钥库文件]**。 导航到Adobe提供给您的KeyStore文件，选择该文件，然后选择&#x200B;**[!UICONTROL 打开]**。
    * 在&#x200B;**[!UICONTROL KeyStore文件密码]**&#x200B;字段中，输入KeyStore文件密码。 此密码&#x200B;**不是**&#x200B;您在步骤5中创建的KeyStore密码，而是Adobe在预配期间发送给您的欢迎电子邮件中提供的KeyStore文件密码。 如果您未收到KeyStore文件密码，请联系Adobe客户支持。
    * 在&#x200B;**[!UICONTROL 私钥密码]**&#x200B;字段中，输入私钥密码（可以是上一步中提供的相同私钥密码）。 Adobe在配置期间发送给您的欢迎电子邮件中提供私钥密码。 如果您未收到私钥密码，请联系Adobe客户支持。
    * 在&#x200B;**[!UICONTROL 私钥别名]**&#x200B;字段中输入私钥别名。 例如，`*companyname*-alias`。 Adobe在配置期间发送给您的欢迎电子邮件中提供私钥别名。 如果您未收到私钥别名，请联系Adobe客户支持。
 
    ![edit_settings_fordynamic-media-replication2](assets/edit_settings_fordynamic-media-replication2.png)
 
-1. 选择&#x200B;**[!UICONTROL 保存并关闭]**&#x200B;以将更改保存到此用户。
+1. Select **[!UICONTROL 保存并关闭]**&#x200B;以将更改保存到此用户。
 
    接下来，您必须[配置复制代理](#configuring-the-replication-agent)。
 
@@ -339,25 +339,25 @@ Dynamic Media图像投放的工作方式为：从Experience Manager Author发布
 1. 在Experience Manager中，选择Experience Manager徽标以访问全局导航控制台，然后导航到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 部署]** > **[!UICONTROL 复制]** > **[!UICONTROL 作者代理]**。
 1. 在创作页面上的“代理”上，选择&#x200B;**[!UICONTROL Dynamic Media混合图像复制(s7delivery)]**。
 1. 选择&#x200B;**[!UICONTROL 编辑]**。
-1. 选择&#x200B;**[!UICONTROL 设置]**&#x200B;选项卡，然后输入以下内容：
+1. Select **[!UICONTROL 设置]**&#x200B;选项卡，然后输入以下内容：
 
-   * **[!UICONTROL 已启用]** — 选中此复选框可启用复制代理。
+   * **[!UICONTROL 已启用]** - Select此复选框用于启用复制代理。
    * **[!UICONTROL 区域]** — 设置为相应的区域：北美洲、欧洲或亚洲
-   * **[!UICONTROL 租户ID]** — 此值是发布到复制服务的公司/租户的名称。 此值是Adobe在配置期间发送给您的欢迎电子邮件中提供的租户ID。 如果您没有收到此信息，请联系Adobe客户支持。
+   * **[!UICONTROL 租户ID]** — 此值是发布到复制服务的组织/租户的名称。 此值是Adobe在配置期间发送给您的欢迎电子邮件中提供的租户ID。 如果您没有收到此信息，请联系Adobe客户支持。
    * **[!UICONTROL 密钥存储别名]** — 此值与在[设置身份验证](#setting-up-authentication)中生成密钥时设置的&#x200B;**新别名**&#x200B;值相同；例如`replication`。 （请参阅[设置身份验证](#setting-up-authentication)中的步骤7。）
-   * **[!UICONTROL 密钥库密码]** — 在您点按&#x200B;**[!UICONTROL 创建KeyStore]**&#x200B;时创建的KeyStore密码。 Adobe不提供此密码。 请参阅[的步骤5设置身份验证](#setting-up-authentication)。
+   * **[!UICONTROL 密钥库密码]** — 在您选择&#x200B;**[!UICONTROL 创建KeyStore]**&#x200B;时创建的KeyStore密码。 Adobe不提供此密码。 请参阅[的步骤5设置身份验证](#setting-up-authentication)。
 
    下图显示了包含示例数据的复制代理：
 
    ![chlimage_1-509](assets/chlimage_1-509.png)
 
-1. 选择&#x200B;**[!UICONTROL 确定]**。
+1. Select **[!UICONTROL 确定]**。
 
 ### 验证Dynamic Media的复制代理 {#validating-the-replication-agent-for-dynamic-media}
 
 要验证Dynamic Media的复制代理，请执行以下操作：
 
-选择&#x200B;**[!UICONTROL 测试连接]**。 示例输出如下所示：
+Select **[!UICONTROL 测试连接]**。 示例输出如下所示：
 
 ```shell
 11.03.2016 10:57:55 - Transferring content for ReplicationAction{type=TEST, path[0]='/content/dam', time=1457722675402, userId='admin', revision='null'}
@@ -375,19 +375,19 @@ Replication test succeeded
 
 >[!NOTE]
 >
->您还可以通过执行以下操作之一来检查：
+>您还可以通过执行以下操作之一进行验证：
 >
->* 检查复制日志，确保已复制资产。
->* 发布图像。 选择图像并在下拉菜单中选择&#x200B;**[!UICONTROL 查看器]**，然后选择查看器预设。 选择&#x200B;**[!UICONTROL URL]**。 要验证您是否可以看到图像，请在浏览器中复制并粘贴URL路径。
+>* 要确保资产已复制，请检查复制日志。
+>* 发布图像。 Select图像，然后在下拉菜单中选择&#x200B;**[!UICONTROL 查看器]**，然后选择查看器预设。 Select **[!UICONTROL URL]**。 要验证您是否可以看到图像，请在浏览器中复制并粘贴URL路径。
 >
 
 ### 身份验证疑难解答 {#troubleshooting-authentication}
 
-设置身份验证时，您可能会遇到以下问题及其解决方案。 在检查这些问题之前，请确保已设置复制。
+在设置身份验证时，您可以遇到以下一些问题及其解决方案。 在检查这些问题之前，请确保已设置复制。
 
 #### 问题：HTTP状态代码401，消息 — 需要授权 {#problem-http-status-code-with-message-authorization-required}
 
-此问题可能是由于未能为`dynamic-media-replication`用户设置KeyStore所导致。
+未能为`dynamic-media-replication`用户设置KeyStore会导致此问题。
 
 ```shell
 Replication test to s7delivery:https://s7bern.macromedia.com:8580/is-publish/
@@ -430,7 +430,7 @@ Replication test to s7delivery:https://<localhost>:8580/is-publish/
 
 #### 问题： InvalidAlgorithmParameterException {#problem-invalidalgorithmparameterexception}
 
-此问题是由您的Experience Manager创作实例中的配置错误引起的。 作者上的Java™进程未获得正确的`javax.net.ssl.trustStore`。 您在复制日志中看到此错误：
+此问题是由您的Experience Manager创作实例中的配置错误引起的。 创作实例上的Java™进程未获得正确的`javax.net.ssl.trustStore` 。 您在复制日志中看到此错误：
 
 ```shell
 14.04.2016 09:37:43 - Transfer failed for ReplicationAction{type=TEST, path[0]='/content/dam', time=1460651862089, userId='admin', revision='null'}. java.io.IOException: Failed to execute request 'https://<localhost>:8580/is-publish/publish-receiver?Cmd=Test&RootId=rbrough-osx2': java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
@@ -451,7 +451,7 @@ java.io.IOException: Failed to execute request 'https://replicate-na.assetsadobe
 
 #### 问题： KeyStore未设置或未初始化 {#problem-keystore-is-either-not-set-up-or-it-is-not-initialized}
 
-此问题可能是由修补程序或者功能包覆盖dynamic-media-user或keystore节点导致的。
+覆盖dynamic-media-user或keystore节点的修补程序或功能包会导致此问题。
 
 复制日志示例：
 
@@ -470,17 +470,17 @@ Replication test to s7delivery:https://replicate-na.assetsadobe.com/is-publish
 1. 定位至“用户管理”页：
    `localhost:4502/libs/granite/security/content/useradmin.html`
 1. 在用户管理页面上，导航到`dynamic-media-replication`用户，然后选择以打开。
-1. 选择&#x200B;**[!UICONTROL KeyStore]**&#x200B;选项卡。 如果出现&#x200B;**[!UICONTROL 创建KeyStore]**&#x200B;按钮，则必须重新执行之前[设置身份验证](#setting-up-authentication)下的步骤。
+1. Select **[!UICONTROL KeyStore]**&#x200B;选项卡。 如果出现&#x200B;**[!UICONTROL 创建KeyStore]**&#x200B;按钮，则必须重新执行之前[设置身份验证](#setting-up-authentication)下的步骤。
 1. 如果必须重做KeyStore设置，则还必须再次执行[配置复制代理](/help/assets/config-dynamic.md#configuring-the-replication-agent)。
 
    重新配置s7delivery复制代理。
    `localhost:4502/etc/replication/agents.author/s7delivery.html`
 
-1. 选择&#x200B;**[!UICONTROL 测试连接]**，以便您可以验证配置是否有效。
+1. Select **[!UICONTROL 测试连接]**，以便您可以验证配置是否有效。
 
 #### 问题：发布代理使用的是SSL而不是OAuth {#problem-publish-agent-is-using-ssl-instead-of-oauth}
 
-此问题可能是由修补程序或功能包未正确安装或覆盖设置导致的。
+热修复程序或功能包未正确安装或覆盖设置会导致此问题。
 
 复制日志示例：
 
@@ -521,13 +521,13 @@ Adobe建议您对配置执行端到端测试。
 **测试您的配置：**
 
 1. 上传图像资源。 （在Assets中，导航到&#x200B;**[!UICONTROL 创建]** > **[!UICONTROL 文件]**，然后选择该文件。）
-1. 等待工作流完成。
-1. 发布图像资源。 （选择资产，然后选择&#x200B;**[!UICONTROL 快速发布]**。）
+1. 要完成工作流，请等待。
+1. 发布图像资源。 （Select资产，然后选择&#x200B;**[!UICONTROL 快速发布]**。）
 1. 通过打开图像并点按&#x200B;**[!UICONTROL 演绎版]**，导航到该图像的演绎版。
 
    ![chlimage_1-510](assets/chlimage_1-510.png)
 
-1. 选择任意动态演绎版。
+1. Select任何动态演绎版。
 1. 要获取此资源的URL，请选择&#x200B;**[!UICONTROL URL]**。
 1. 导航到选定的URL，并检查图像是否按预期运行。
 
@@ -541,7 +541,7 @@ Dynamic Media Cloud Service支持图像和视频、视频分析和视频编码�
 
 >[!NOTE]
 >
->在设置Dynamic Media云服务之前，请确保已设置发布实例。 在配置Dynamic Media云服务之前，还必须设置复制。
+>在设置Dynamic Media云服务之前，请确保已设置发布实例。 在配置Dynamic Media云服务之前设置复制。
 
 **配置Dynamic Media云服务：**
 
@@ -554,14 +554,14 @@ Dynamic Media Cloud Service支持图像和视频、视频分析和视频编码�
    * 在&#x200B;**[!UICONTROL 视频服务URL]**&#x200B;字段中，输入Dynamic Media网关的视频服务URL。
 
 1. 如果要配置Dynamic Media进行成像，请在&#x200B;**[!UICONTROL 图像服务URL]**&#x200B;字段中，输入Dynamic Media网关的图像服务URL。
-1. 选择&#x200B;**[!UICONTROL 保存]**&#x200B;以返回Dynamic Media配置浏览器页面。
+1. Select **[!UICONTROL 保存]**&#x200B;以返回Dynamic Media配置浏览器页面。
 1. 要访问全局导航控制台，请选择Experience Manager徽标。
 
 ## 配置视频报表 {#configuring-video-reporting}
 
 您可以使用Dynamic Media Hybrid在Experience Manager的多个安装中配置视频报表。
 
-**何时使用：**&#x200B;在配置Dynamic Media配置（早于6.3版本）时，将启动多项功能，包括视频报告。 该配置会在地区性Analytics公司中创建报表包。 如果配置多个作者节点，请为每个节点创建单独的报表包。 因此，各安装之间的报表数据不一致。 此外，如果每个作者节点引用同一混合发布服务器，则上次的作者安装操作会更改所有视频报表的目标报表包。 此问题会使Analytics系统过载并且导致报表包过多。
+**何时使用：**&#x200B;当您配置Dynamic Media配置（早于6.3版本）时，将启动多项功能，包括视频报告。 该配置会在地区性Analytics公司中创建报表包。 如果配置多个作者节点，请为每个节点创建单独的报表包。 因此，各安装之间的报表数据不一致。 此外，如果每个作者节点引用同一混合发布服务器，则上次的作者安装操作会更改所有视频报表的目标报表包。 此问题会使Analytics系统过载并且导致报表包过多。
 
 **开始使用：**&#x200B;完成以下三个任务以配置视频报告。
 
@@ -576,7 +576,7 @@ Dynamic Media Cloud Service支持图像和视频、视频分析和视频编码�
 1. 如果尚未配置Dynamic Media配置（早于6.3版本），请执行此操作。
 1. （可选）查看和复制报表包ID（您必须有权访问JCR）。 虽然无需具有报表包ID，但它可以简化验证。
 1. 使用包管理器创建包。
-1. 编辑包以包含过滤器。
+1. 要包含过滤器，请编辑包。
 
    在Experience Manager中： `/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`
 
@@ -643,13 +643,13 @@ Dynamic Media Cloud Service支持图像和视频、视频分析和视频编码�
 
 ### 视频报表配置疑难解答 {#troubleshooting-the-video-reporting-configuration}
 
-* 在安装期间，有时与Analytics API服务器的连接会超时。 安装将重试连接20次，但仍会失败。 发生这种情况时，日志文件记录多个错误。 搜索 `SiteCatalystReportService`。
+* 在安装期间，有时连接到Analytics API服务器会超时。 安装将重试连接20次，但仍会失败。 发生这种情况时，日志文件记录多个错误。 搜索 `SiteCatalystReportService`。
 * 不首先安装Analytics预设包可能会导致创建新报表包。
 * 从Experience Manager 6.3升级到Experience Manager 6.4或Experience Manager 6.4.1，然后配置Dynamic Media配置（早于6.3版本），仍会创建报表包。 此问题已知，预定会在Experience Manager 6.4.2中修复。
 
 ### 关于Video Analytics预设 {#about-the-video-analytics-preset}
 
-Video Analytics预设（有时简称为Analytics预设）存储在Dynamic Media中的查看器预设旁边。 它基本上与查看器预设相同，但包含用于配置AppMeasurement和视频心率报表的信息。
+Video Analytics预设（称为Analytics预设）存储在Dynamic Media中的查看器预设旁边。 它与查看器预设相同，但包含用于配置Adobe AppMeasurement和视频心率报表的信息。
 
 预设的属性如下：
 
@@ -672,12 +672,12 @@ Experience Manager 6.4及更高版本将此预设保存在`/conf/global/settings
 
    `https://<*server*>:<*port*>/crx/de/index.jsp#/conf/global/settings/dam/dm/imageserver/`
 
-1. 选择&#x200B;**[!UICONTROL 复制]**&#x200B;选项卡。
-1. 选择&#x200B;**[!UICONTROL 复制]**。
+1. Select **[!UICONTROL 复制]**&#x200B;选项卡。
+1. Select **[!UICONTROL 复制]**。
 
 ## 复制查看器预设 {#replicating-viewer-presets}
 
-要交付包含查看器预设的&#x200B;*资源，必须复制/发布*&#x200B;查看器预设。 (必须激活&#x200B;*和*所有查看器预设，才能获取资产的URL或嵌入代码。
+要交付包含查看器预设的资产，必须复制/发布查看器预设。 必须激活并复制所有查看器预设，才能获取资产的URL或嵌入代码。
 有关详细信息，请参阅[发布查看器预设](/help/assets/managing-viewer-presets.md#publishing-viewer-presets)。
 
 >[!NOTE]
@@ -688,7 +688,7 @@ Experience Manager 6.4及更高版本将此预设保存在`/conf/global/settings
 
 在非Dynamic Media部署中，您将&#x200B;*所有*&#x200B;资源（图像和视频）从Experience Manager创作环境复制到Experience Manager发布节点。 此工作流是必要的，因为Experience Manager发布服务器也交付资产。
 
-但是，在Dynamic Media部署中，由于资产是通过云交付的，因此无需将这些相同的资产复制到Experience Manager发布节点。 这种“混合发布”工作流可以避免复制资产所需的额外存储成本和较长的处理时间。 Experience Manager发布节点将继续提供其他内容，例如Dynamic Media查看器、网站页面和静态内容。
+但是，在Dynamic Media部署中，由于云提供了资源，因此无需将这些相同的资源复制到Experience Manager发布节点。 这种“混合发布”工作流可以避免复制资产所需的额外存储成本和较长的处理时间。 Experience Manager发布节点将继续提供其他内容，例如Dynamic Media查看器、网站页面和静态内容。
 
 除了复制资产外，还会复制以下非资产：
 
@@ -755,24 +755,24 @@ Experience Manager 6.4及更高版本将此预设保存在`/conf/global/settings
 1. 在“作者上的代理”页面上，选择&#x200B;**[!UICONTROL 默认代理（发布）]**。
 1. 选择&#x200B;**[!UICONTROL 编辑]**。
 1. 在&#x200B;**[!UICONTROL 代理设置]**&#x200B;对话框的&#x200B;**[!UICONTROL 设置]**&#x200B;选项卡中，选中&#x200B;**[!UICONTROL 已启用]**&#x200B;以启用代理。
-1. 选择&#x200B;**[!UICONTROL 确定]**。
+1. Select **[!UICONTROL 确定]**。
 1. 在Experience Manager中，导航到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 常规]** > **[!UICONTROL CRXDE Lite]**。
 1. 在左文件夹树中，导航到`/etc/replication/agents.author/dynamic_media_replication/jcr:content/damRenditionFilters`
 1. 找到&#x200B;**[!UICONTROL 滤镜视频]**，右键单击它，然后选择&#x200B;**[!UICONTROL 复制]**。
 1. 在左文件夹树中，导航到`/etc/replication/agents.author/publish`
 1. 找到`jcr:content`，右键单击它，然后选择&#x200B;**[!UICONTROL 粘贴]**。
 
-这些步骤可设置Experience Manager发布实例，在视频本身由Dynamic Media Cloud Service交付时，交付视频海报图像和播放所需的视频元数据。 该过滤器还从复制中排除原始视频和静态缩略图演绎版，在发布实例上不需要这些演绎版。
+这些步骤可设置Experience Manager发布实例，在Dynamic Media Cloud Service交付视频的同时，交付视频海报图像和播放所需的视频元数据。 该过滤器还从复制中排除原始视频和静态缩略图演绎版，在发布实例上不需要这些演绎版。
 
 ### 设置资产过滤器以便在非生产部署中进行成像 {#setting-up-asset-filters-for-imaging-in-non-production-deployments}
 
-如果您使用Dynamic Media在非生产部署中进行成像，请按照以下步骤设置资产过滤器以进行复制：
+要在使用Dynamic Media进行映像的非生产部署中设置用于复制的资产过滤器，请执行以下步骤：
 
 1. 在Experience Manager中，选择Experience Manager徽标以访问全局导航控制台，然后导航到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 部署]** > **[!UICONTROL 复制]** > **[!UICONTROL 作者代理]**。
 1. 在“作者上的代理”页面上，选择&#x200B;**[!UICONTROL 默认代理（发布）]**。
 1. 选择&#x200B;**[!UICONTROL 编辑]**。
 1. 在&#x200B;**[!UICONTROL 代理设置]**&#x200B;对话框的&#x200B;**[!UICONTROL 设置]**&#x200B;选项卡中，选中&#x200B;**[!UICONTROL 已启用]**&#x200B;以启用代理。
-1. 选择&#x200B;**[!UICONTROL 确定]**。
+1. Select **[!UICONTROL 确定]**。
 1. 在Experience Manager中，导航到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 常规]** > **[!UICONTROL CRXDE Lite]**。
 1. 在左文件夹树中，导航到`/etc/replication/agents.author/dynamic_media_replication/jcr:content/damRenditionFilters`
 
@@ -789,7 +789,7 @@ Experience Manager 6.4及更高版本将此预设保存在`/conf/global/settings
 >
 >如果创作实例中有许多不同的过滤器，则每个代理都需要为其分配不同的用户。 granite代码强制每个用户一个过滤器的模型。 每个过滤器设置始终使用不同的用户。
 >
->您是否在一个服务器上使用多个过滤器？ 例如，一个筛选器用于复制到发布，另一个筛选器用于s7delivery。 如果是，则必须确保这两个筛选器在`jcr:content`节点中分配了不同的&#x200B;**userId**。 请参阅下面的图像：
+>您是否在一个服务器上使用多个过滤器？ 例如，一个筛选器用于复制到发布，另一个筛选器用于s7delivery。 如果是这样，则必须确保在`jcr:content`节点中为这两个筛选器分配了不同的&#x200B;**userId**。 请参阅下面的图像：
 
 ![image-2018-01-16-10-26-28-465](assets/image-2018-01-16-10-26-28-465.png)
 
@@ -830,9 +830,9 @@ Experience Manager 6.4及更高版本将此预设保存在`/conf/global/settings
 
    ![chlimage_1-513](assets/chlimage_1-4.png)
 
-   根据以上示例，如果您只想复制PTIFF（金字塔TIFF），则可以输入`+cqdam,*`，其中包含以`cqdam`开头的所有演绎版。 在示例中，该演绎版为`cqdam.pyramid.tiff`。
+   使用上面的示例，要复制PTIFF（金字塔TIFF），请输入`+cqdam,*`，其中包含以`cqdam`开头的所有演绎版。 在示例中，该演绎版为`cqdam.pyramid.tiff`。
 
-   如果您只想复制原始文件，则可以输入`+original`。
+   要复制原始文件，请输入`+original`。
 
 ## 配置Dynamic Media图像服务器设置 {#configuring-dynamic-media-image-server-settings}
 
@@ -840,9 +840,9 @@ Experience Manager 6.4及更高版本将此预设保存在`/conf/global/settings
 
 >[!NOTE]
 >
->Dynamic Media在启用[&#128279;](#enabling-dynamic-media)后可开箱即用。 但是，您可以选择通过配置Dynamic Media映像服务器来满足某些规范或要求来微调安装。
+>Dynamic Media在启用[后立即工作](#enabling-dynamic-media)。 但是，您可以选择通过配置Dynamic Media映像服务器来满足某些规范或要求来微调安装。
 
-**先决条件** - *在*&#x200B;之前，配置Dynamic Media映像服务器，请确保您的Windows®虚拟机包括Microsoft® Visual C++库的安装。 运行Dynamic Media图像服务器需要库。 您可以[在此处](https://www.microsoft.com/en-us/download/details.aspx?id=26999)下载® Visual C++ 2010可再发行软件包(x64)。
+**必备项** — 确保您的Windows® VM包含运行Dynamic Media映像服务器所需的Microsoft® Visual C++库。 [在此处](https://www.microsoft.com/en-us/download/details.aspx?id=26999)下载® Visual C++ 2010可再发行包(x64)。
 
 要配置Dynamic Media图像服务器设置，请执行以下操作：
 
@@ -895,11 +895,11 @@ Experience Manager 6.4及更高版本将此预设保存在`/conf/global/settings
 
 ![在CRXDE Lite中配置图像服务器](assets/configimageservercrxdelite.png)
 
-通过输入新值，可以更改属性的值，如下表所述。
+通过输入新值来更改下表中描述的属性值。
 
 完成更改默认清单后，在页面的左上角，选择&#x200B;**[!UICONTROL 全部保存]**。
 
-请确保选择&#x200B;**[!UICONTROL 访问控制]**&#x200B;选项卡（在“属性”选项卡的右侧），然后将每个用户和Dynamic-media复制用户的访问控制权限设置为`jcr:read`。
+请确保选择&#x200B;**[!UICONTROL 访问控制]**&#x200B;选项卡（在“属性”选项卡的右侧），然后将所有用户和Dynamic-media复制用户的访问控制权限设置为`jcr:read`。
 
 ![在CRXDE Lite中配置图像服务器并设置“访问控制”选项卡](assets/configimageservercrxdeliteaccesscontroltab.png)
 
@@ -927,7 +927,7 @@ Adobe的色彩管理使用ICC（国际色彩联盟）配置文件，该格式由
 
 您可以使用CMYK、RGB或灰度输出配置Dynamic Media色彩管理并配置图像预设。 请参阅[配置图像预设](/help/assets/managing-image-presets.md)。
 
-高级用例可以使用手动配置`icc=`修饰符来显式选择输出颜色配置文件：
+高级用例使用手动配置`icc=`修饰符来显式选择输出颜色配置文件：
 
 * `icc` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=zh-Hans](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=zh-Hans)
 
@@ -1213,16 +1213,16 @@ Adobe的色彩管理使用ICC（国际色彩联盟）配置文件，该格式由
    </tbody>
    </table>
 
-1. 选择&#x200B;**[!UICONTROL 全部保存]**。
+1. Select **[!UICONTROL 全部保存]**。
 
-例如，您可以将&#x200B;**[!UICONTROL iccprofilegb]**&#x200B;设置为`sRGB`，将&#x200B;**[!UICONTROL iccprofilecmyk]**&#x200B;设置为&#x200B;**[!UICONTROL WebCoated]**。
+例如，将&#x200B;**[!UICONTROL iccprofilegb]**&#x200B;设置为`sRGB`，将&#x200B;**[!UICONTROL iccprofilecmyk]**&#x200B;设置为&#x200B;**[!UICONTROL WebCoated]**。
 
-这样做将执行以下操作：
+这样做会执行以下操作：
 
 * 为RGB和CMYK图像启用颜色校正。
 * 假定没有颜色配置文件的RGB图像在&#x200B;*sRGB*&#x200B;色彩空间中。
 * 假定没有颜色配置文件的CMYK图像在&#x200B;*WebCoated*&#x200B;色彩空间中。
-* 返回RGB输出的动态演绎版，以*sRGB *色彩空间返回。
+* 返回RGB输出的动态演绎版，在&#x200B;*sRGB*&#x200B;色彩空间中返回它。
 * 返回CMYK输出的动态演绎版，在&#x200B;*WebCoated*&#x200B;色彩空间中返回它。
 
 ## 投放Assets {#delivering-assets}

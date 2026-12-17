@@ -23,9 +23,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: dd1d037184843dabe9259faf18ece6c02cab80ea
 workflow-type: tm+mt
-source-wordcount: '422'
+source-wordcount: '420'
 ht-degree: 1%
 ---
 # 安装功能包18912以进行批量资源迁移{#installing-feature-pack-for-bulk-asset-migration}
@@ -47,8 +47,8 @@ ht-degree: 1%
 **要安装用于批量资源迁移的功能包18912：**
 
 1. 在您的Experience Manager实例中，导航到&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 安全性]** > **[!UICONTROL 用户]**，然后选择&#x200B;**[!UICONTROL 创建用户]**。 此服务用户必须具有对`/content/dam.`的&#x200B;*读/写*&#x200B;权限
-1. 在&#x200B;**[!UICONTROL ID]**&#x200B;和&#x200B;**[!UICONTROL 密码]**&#x200B;字段中，输入用户名和密码；例如，**FTP用户**。 此名称将以创建资产的用户的身份显示在时间轴中。 从FTP上传资源时，如果资源上传到FTP服务器并推送到Experience Manager，则会认为该资源已创建。
-1. 联系[Experience Manager的Adobe客户支持](https://experienceleague.adobe.com/zh-hans?support-solution=General#support)以请求访问功能包18912以供下载。 当您联系支持人员时，可能需要以下信息：
+1. 在&#x200B;**[!UICONTROL ID]**&#x200B;和&#x200B;**[!UICONTROL 密码]**&#x200B;字段中，输入用户名和密码；例如，**ftp-user**。 此名称将以创建资产的用户的身份显示在时间轴中。 从FTP上传资源时，如果资源上传到FTP服务器并推送到Experience Manager，则会认为该资源已创建。
+1. 联系[Experience Manager的Adobe客户支持](https://experienceleague.adobe.com/zh-hans?support-solution=General#support)以请求访问功能包18912以供下载。 联系支持人员时需要以下信息：
 
    * 创作实例的服务器IP地址，包括端口号（默认情况下，端口号为4502）。
    * 上一步中的Experience Manager服务用户用户名和密码。
